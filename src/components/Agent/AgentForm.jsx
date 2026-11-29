@@ -364,10 +364,14 @@ export function AgentForm({ agent, onClose, onSuccess }) {
         >
           <option value="">Select goal type</option>
           <option value="book_meeting">Book Meeting</option>
+          <option value="schedule_demo">Schedule Demo</option>
           <option value="email_reply">Email Reply</option>
           <option value="subscription">Subscription</option>
-          <option value="follow_me">Follow Me</option>
+          <option value="download_resource">Download Resource</option>
+          <option value="referral_request">Referral Request</option>
+          <option value="write_article">Write Article</option>
           <option value="send_dm">Send DM</option>
+          <option value="follow_me">Follow Me</option>
           <option value="custom">Custom</option>
         </select>
       </div>

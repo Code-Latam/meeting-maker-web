@@ -133,18 +133,23 @@ export const conversionService = {
    * @returns {string} Display label
    */
   getConversionTypeLabel(type) {
-    const typeMap = {
-      'meeting_booked': '📅 Meeting Booked',
-      'booked': '📅 Meeting Booked',
-      'subscription': '📋 Subscription',
-      'email_reply': '📧 Email Reply',
-      'write_article': '📝 Article Written',
-      'send_dm': '💬 DM Sent',
-      'follow_me': '👤 Followed',
-      'converted': '🎯 Converted'
-    };
-    return typeMap[type] || type || '🎯 Converted';
-  },
+  const typeMap = {
+    'book_meeting': '📅 Meeting Booked',
+    'meeting_booked': '📅 Meeting Booked',
+    'booked': '📅 Meeting Booked',
+    'schedule_demo': '💻 Demo Scheduled',
+    'subscription': '📋 Subscription',
+    'email_reply': '📧 Email Reply',
+    'download_resource': '⬇️ Resource Downloaded',
+    'referral_request': '🤝 Referral Made',
+    'write_article': '📝 Article Written',
+    'send_dm': '💬 DM Sent',
+    'follow_me': '👤 Followed',
+    'custom': '🎯 Custom Goal',
+    'converted': '🎯 Converted'
+  };
+  return typeMap[type] || type || '🎯 Converted';
+},
 
   /**
    * Get conversion type color
@@ -152,18 +157,23 @@ export const conversionService = {
    * @returns {string} Color class
    */
   getConversionTypeColor(type) {
-    const colorMap = {
-      'meeting_booked': 'bg-green-50 border-green-200 text-green-800',
-      'booked': 'bg-green-50 border-green-200 text-green-800',
-      'subscription': 'bg-blue-50 border-blue-200 text-blue-800',
-      'email_reply': 'bg-cyan-50 border-cyan-200 text-cyan-800',
-      'write_article': 'bg-purple-50 border-purple-200 text-purple-800',
-      'send_dm': 'bg-indigo-50 border-indigo-200 text-indigo-800',
-      'follow_me': 'bg-pink-50 border-pink-200 text-pink-800',
-      'converted': 'bg-yellow-50 border-yellow-200 text-yellow-800'
-    };
-    return colorMap[type] || 'bg-purple-50 border-purple-200 text-purple-800';
-  },
+  const colorMap = {
+    'book_meeting': 'bg-green-50 border-green-200 text-green-800',
+    'meeting_booked': 'bg-green-50 border-green-200 text-green-800',
+    'booked': 'bg-green-50 border-green-200 text-green-800',
+    'schedule_demo': 'bg-teal-50 border-teal-200 text-teal-800',
+    'subscription': 'bg-blue-50 border-blue-200 text-blue-800',
+    'email_reply': 'bg-cyan-50 border-cyan-200 text-cyan-800',
+    'download_resource': 'bg-emerald-50 border-emerald-200 text-emerald-800',
+    'referral_request': 'bg-amber-50 border-amber-200 text-amber-800',
+    'write_article': 'bg-purple-50 border-purple-200 text-purple-800',
+    'send_dm': 'bg-indigo-50 border-indigo-200 text-indigo-800',
+    'follow_me': 'bg-pink-50 border-pink-200 text-pink-800',
+    'custom': 'bg-slate-50 border-slate-200 text-slate-800',
+    'converted': 'bg-yellow-50 border-yellow-200 text-yellow-800'
+  };
+  return colorMap[type] || 'bg-purple-50 border-purple-200 text-purple-800';
+},
 
   /**
    * Get channel icon
