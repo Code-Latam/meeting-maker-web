@@ -144,9 +144,13 @@ export function DashboardTab() {
       if (response.data) {
         const data = response.data;
         const excludedRoles = ['Marketing Manager', 'SEO Manager'];
-        const filteredAgents = (data.agents || []).filter(
-          (agent) => !excludedRoles.includes(agent.role)
-        );
+        const isBdr = (agent) => {
+          const r = (agent.role || '').toLowerCase();
+          return r === 'bdr' || r === 'business development representative';
+        };
+        const filteredAgents = (data.agents || [])
+          .filter((agent) => !excludedRoles.includes(agent.role))
+          .sort((a, b) => (isBdr(a) ? 0 : 1) - (isBdr(b) ? 0 : 1));
         setAgents(filteredAgents);
         if (filteredAgents.length > 0) {
           setSelectedAgentId(filteredAgents[0]._id);

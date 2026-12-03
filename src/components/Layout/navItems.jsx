@@ -12,10 +12,10 @@ import {
 } from 'lucide-react';
 
 export const navItems = [
+  { id: 'dashboard', icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
   { id: 'agents', icon: Bot, label: 'Agents', path: '/' },
   { id: 'manage-campaigns', icon: Megaphone, label: 'Manage Campaigns', path: '/manage-campaigns' },
   { id: 'activity', icon: Activity, label: 'Activity', path: '/activity' },
-  { id: 'dashboard', icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
   { id: 'crm', icon: Building2, label: 'CRM', path: '/crm' },
   { id: 'boost', icon: Rocket, label: 'Boost', path: '/boost' },
   { id: 'ranking', icon: TrendingUp, label: 'Ranking', path: '/ranking' },
