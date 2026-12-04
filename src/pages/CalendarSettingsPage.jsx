@@ -3,7 +3,7 @@ import { Calendar, RefreshCw, Copy, Trash2, ExternalLink, Check } from 'lucide-r
 import { calendarService } from '../services/calendar';
 import { useUIStore } from '../store';
 
-const BOOKING_BASE = import.meta.env.VITE_BOOKING_URL || 'https://meetingmaker.tech/book';
+const BOOKING_BASE = import.meta.env.VITE_BOOKING_URL || 'https://www.meetingmaker.tech/book';
 
 const WEEKDAYS = [
   { key: 'monday', label: 'Monday' },
