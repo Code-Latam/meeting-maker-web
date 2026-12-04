@@ -126,6 +126,7 @@ export function CalendarSettingsPage() {
   };
 
   const bookingLink = () => (scheduling?.bookingPageToken ? `${BOOKING_BASE}/${scheduling.bookingPageToken}` : null);
+  const hasMeetingLocation = (scheduling?.meetingLocation || '').trim().length > 0;
 
   if (loading) {
     return <div className="text-center py-16 text-gray-500">Loading…</div>;
@@ -350,7 +351,12 @@ export function CalendarSettingsPage() {
             <button onClick={copyBookingLink} className="btn-secondary" title="Copy link">
               {copied ? <Check size={16} /> : <Copy size={16} />}
             </button>
-            <button onClick={handleRegenerateToken} className="btn-secondary" title="Regenerate link">
+            <button
+              onClick={handleRegenerateToken}
+              disabled={!hasMeetingLocation}
+              className="btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+              title={hasMeetingLocation ? 'Regenerate link' : 'Add a meeting link or location first'}
+            >
               <RefreshCw size={16} />
             </button>
             <a href={bookingLink()} target="_blank" rel="noreferrer" className="btn-secondary" title="Open">
@@ -359,10 +365,18 @@ export function CalendarSettingsPage() {
           </div>
         ) : (
           <div className="flex items-center gap-3">
-            <button onClick={handleRegenerateToken} className="btn-primary">
+            <button
+              onClick={handleRegenerateToken}
+              disabled={!hasMeetingLocation}
+              className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+            >
               Generate booking page
             </button>
-            <span className="text-sm text-gray-400">Generating a public link lets prospects book with you.</span>
+            {hasMeetingLocation ? (
+              <span className="text-sm text-gray-400">Generating a public link lets prospects book with you.</span>
+            ) : (
+              <span className="text-sm text-amber-600">Add a meeting link or location first.</span>
+            )}
           </div>
         )}
       </section>
