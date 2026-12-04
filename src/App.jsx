@@ -20,6 +20,8 @@ import { MarketingCampaignsPage } from './pages/MarketingCampaignsPage';
 import { ActivityPage } from './pages/ActivityPage';
 import { BlogSettingsPage } from './pages/BlogSettingsPage';
 import { TemplatesPage } from './pages/TemplatesPage';
+import { CalendarSettingsPage } from './pages/CalendarSettingsPage';
+import { MeetingsPage } from './pages/MeetingsPage';
 
 // ✅ Route Guard for child clients using isChildClient from store
 const ChildClientGuard = ({ children }) => {
@@ -123,6 +125,12 @@ function App() {
         
         {/* ✅ Blog Settings Route - visible to all (child clients can see blog) */}
         <Route path="blog" element={<BlogSettingsPage />} />
+
+        {/* ✅ Calendar & Scheduling Settings */}
+        <Route path="calendar" element={<CalendarSettingsPage />} />
+
+        {/* ✅ Meetings (confirmed meetings + Meeting Assistant) */}
+        <Route path="meetings" element={<MeetingsPage />} />
 
         <Route 
           path="templates" 

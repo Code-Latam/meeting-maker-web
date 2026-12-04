@@ -9,11 +9,15 @@ import {
   Info,
   Landmark,
   Megaphone,
+  Calendar,
+  CalendarCheck,
 } from 'lucide-react';
 
 export const navItems = [
   { id: 'dashboard', icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
   { id: 'agents', icon: Bot, label: 'Agents', path: '/' },
+  { id: 'calendar', icon: Calendar, label: 'Calendar', path: '/calendar' },
+  { id: 'meetings', icon: CalendarCheck, label: 'Meetings', path: '/meetings' },
   { id: 'manage-campaigns', icon: Megaphone, label: 'Manage Campaigns', path: '/manage-campaigns' },
   { id: 'activity', icon: Activity, label: 'Activity', path: '/activity' },
   { id: 'crm', icon: Building2, label: 'CRM', path: '/crm' },

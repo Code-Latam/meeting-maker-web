@@ -424,11 +424,39 @@ export function PersonsPage() {
             {formatState(state)}
           </span>
         </div>
+        {person.meeting?.meetingUrl && (
+          <div className="mt-2 text-xs">
+            <span className="text-gray-500">Scheduling link: </span>
+            <a
+              href={person.meeting.meetingUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="text-blue-600 hover:underline break-all"
+            >
+              {person.meeting.meetingUrl}
+            </a>
+            {person.meeting?.bookingPreference === 'prospect' && (
+              <span className="ml-1 text-gray-400">(prospect's link)</span>
+            )}
+          </div>
+        )}
         {linkedinUrl && (
           <div className="mt-2 text-xs text-blue-600 hover:underline inline-block">
             View LinkedIn Profile →
           </div>
         )}
+        <div className="mt-2 text-xs">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate('/meetings');
+            }}
+            className="text-primary-600 hover:underline"
+          >
+            Register meeting →
+          </button>
+        </div>
       </div>
     );
   };
