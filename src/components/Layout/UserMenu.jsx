@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Menu } from '@headlessui/react';
 import { useAuthStore, useAppStore, useUIStore } from '../../store';
 import { api } from '../../services/api';
@@ -9,6 +10,8 @@ import {
   LoaderCircle,
   CircleCheck,
   CircleAlert,
+  Calendar,
+  ChevronRight,
 } from 'lucide-react';
 
 export function UserMenu() {
@@ -16,6 +19,7 @@ export function UserMenu() {
   const { activeClientId } = useAppStore();
   const { userMenuOpenSignal } = useUIStore();
   const buttonRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (userMenuOpenSignal > 0) {
@@ -360,6 +364,20 @@ export function UserMenu() {
           )}
 
           {emailError && <p className="mt-1 text-xs text-red-500">{emailError}</p>}
+        </div>
+
+        {/* Calendar */}
+        <div className="px-4 py-3 border-b border-gray-100">
+          <button
+            onClick={() => navigate('/calendar')}
+            className="w-full flex items-center justify-between text-sm text-gray-600 hover:text-gray-900"
+          >
+            <span className="flex items-center gap-1.5">
+              <Calendar size={16} className="text-gray-400" />
+              Calendar
+            </span>
+            <ChevronRight size={14} className="text-gray-400" />
+          </button>
         </div>
 
         <div className="p-1">
