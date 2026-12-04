@@ -127,6 +127,8 @@ export function CalendarSettingsPage() {
 
   const bookingLink = () => (scheduling?.bookingPageToken ? `${BOOKING_BASE}/${scheduling.bookingPageToken}` : null);
   const hasMeetingLocation = (scheduling?.meetingLocation || '').trim().length > 0;
+  const hasSelectedCalendar = connections.some((c) => (c.calendars || []).some((cal) => cal.selected));
+  const canGenerate = hasMeetingLocation && hasSelectedCalendar;
 
   if (loading) {
     return <div className="text-center py-16 text-gray-500">Loading…</div>;
@@ -353,9 +355,9 @@ export function CalendarSettingsPage() {
             </button>
             <button
               onClick={handleRegenerateToken}
-              disabled={!hasMeetingLocation}
+              disabled={!canGenerate}
               className="btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
-              title={hasMeetingLocation ? 'Regenerate link' : 'Add a meeting link or location first'}
+              title={canGenerate ? 'Regenerate link' : 'Add a meeting link and connect a calendar first'}
             >
               <RefreshCw size={16} />
             </button>
@@ -367,15 +369,17 @@ export function CalendarSettingsPage() {
           <div className="flex items-center gap-3">
             <button
               onClick={handleRegenerateToken}
-              disabled={!hasMeetingLocation}
+              disabled={!canGenerate}
               className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Generate booking page
             </button>
-            {hasMeetingLocation ? (
+            {canGenerate ? (
               <span className="text-sm text-gray-400">Generating a public link lets prospects book with you.</span>
-            ) : (
+            ) : !hasMeetingLocation ? (
               <span className="text-sm text-amber-600">Add a meeting link or location first.</span>
+            ) : (
+              <span className="text-sm text-amber-600">Connect a calendar and select at least one calendar first.</span>
             )}
           </div>
         )}
