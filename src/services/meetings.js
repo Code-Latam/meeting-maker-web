@@ -1,9 +1,10 @@
 import { api } from './api';
 
 export const meetingsService = {
-  async getMeetings() {
+  async getMeetings(personId) {
     try {
-      const response = await api.get('/meetings');
+      const url = personId ? `/meetings?personId=${encodeURIComponent(personId)}` : '/meetings';
+      const response = await api.get(url);
       return { success: true, meetings: response.data.meetings || [] };
     } catch (error) {
       return { success: false, error: error.response?.data?.error || 'Failed to fetch meetings' };

@@ -4,6 +4,7 @@ import { useUIStore } from '../../store';
 import { LoadingSpinner } from '../Common/LoadingSpinner';
 import { crmService } from '../../services/crm';
 import { agentsService } from '../../services/agents';
+import { meetingsService } from '../../services/meetings';
 import { MessageList } from './MessageList';
 import { DealNotesEditor } from '../CRM/DealNotesEditor';
 import { DealActionsEditor } from '../CRM/DealActionsEditor';
@@ -50,6 +51,8 @@ export function ActivityDetailModal({ isOpen, activity, onClose }) {
   const [composeSubject, setComposeSubject] = useState('');
   const [sendingMessage, setSendingMessage] = useState(false);
   const [messagesRefreshKey, setMessagesRefreshKey] = useState(0);
+  const [meetings, setMeetings] = useState([]);
+  const [meetingsLoading, setMeetingsLoading] = useState(false);
 
   const handleSendMessage = async () => {
     if (!composeText.trim()) {
@@ -121,6 +124,21 @@ export function ActivityDetailModal({ isOpen, activity, onClose }) {
 
   // Tabs
   const [activeTab, setActiveTab] = useState('gi');
+
+  // Fetch this person's meetings when the Meetings tab is opened.
+  useEffect(() => {
+    if (activeTab !== 'meetings' || !personId) return;
+    let cancelled = false;
+    setMeetingsLoading(true);
+    meetingsService.getMeetings(personId).then((result) => {
+      if (cancelled) return;
+      setMeetings(result.success ? result.meetings : []);
+      setMeetingsLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab, personId]);
 
   // Sync the editable "General Information" fields from a person object
   const syncGiFields = (p) => {
@@ -722,6 +740,14 @@ export function ActivityDetailModal({ isOpen, activity, onClose }) {
             💬 Messages
           </button>
           <button
+            onClick={() => setActiveTab('meetings')}
+            className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
+              activeTab === 'meetings' ? 'bg-primary-600 text-white' : 'text-gray-600 hover:bg-gray-100'
+            }`}
+          >
+            📅 Meetings
+          </button>
+          <button
             onClick={() => setActiveTab('deals')}
             className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
               activeTab === 'deals' ? 'bg-primary-600 text-white' : 'text-gray-600 hover:bg-gray-100'
@@ -1033,6 +1059,56 @@ export function ActivityDetailModal({ isOpen, activity, onClose }) {
             ) : (
               <div className="text-center py-8 text-gray-500">
                 <p>Loading messages...</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ============================================================ */}
+        {/* MEETINGS TAB */}
+        {/* ============================================================ */}
+        {activeTab === 'meetings' && (
+          <div className="space-y-3">
+            <h4 className="text-sm font-semibold text-gray-700">📅 Meetings</h4>
+            {meetingsLoading ? (
+              <div className="text-center py-8 text-gray-500">Loading meetings...</div>
+            ) : meetings.length === 0 ? (
+              <div className="text-center py-8 text-gray-500">
+                <p>No meetings found for this person.</p>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {meetings.map((m) => (
+                  <div key={m.id} className="bg-white border border-gray-200 rounded-lg p-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-medium text-gray-900">{m.title || 'Meeting'}</p>
+                      <span
+                        className={`text-xs px-2 py-0.5 rounded-full ${
+                          m.status === 'cancelled'
+                            ? 'bg-red-100 text-red-700'
+                            : m.status === 'completed'
+                            ? 'bg-blue-100 text-blue-700'
+                            : 'bg-green-100 text-green-700'
+                        }`}
+                      >
+                        {m.status}
+                      </span>
+                    </div>
+                    <p className="text-sm text-gray-600 mt-1">
+                      {new Date(m.startAt).toLocaleString()} — {new Date(m.endAt).toLocaleTimeString()}
+                    </p>
+                    {m.meetingUrl && (
+                      <a
+                        href={m.meetingUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs text-primary-600 hover:underline"
+                      >
+                        🔗 Meeting link
+                      </a>
+                    )}
+                  </div>
+                ))}
               </div>
             )}
           </div>
