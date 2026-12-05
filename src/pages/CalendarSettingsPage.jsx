@@ -340,6 +340,23 @@ export function CalendarSettingsPage() {
         <p className="text-sm text-gray-500 mb-4">
           Your SDR/BDR agents will send this page to prospects who agree to meet. Prospects pick an available time from your connected calendars.
         </p>
+
+        <div className="mb-4">
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Notification email
+          </label>
+          <input
+            type="email"
+            value={scheduling?.notificationEmail || ''}
+            onChange={(e) => updateScheduling({ notificationEmail: e.target.value })}
+            className="input"
+            placeholder="Leave blank to use your account email"
+          />
+          <p className="text-xs text-gray-500 mt-1">
+            Where you'll be notified when a prospect books a meeting.
+          </p>
+        </div>
+
         {bookingLink() ? (
           <div className="flex items-center gap-2">
             <a
