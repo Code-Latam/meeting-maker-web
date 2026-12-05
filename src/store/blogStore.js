@@ -110,6 +110,17 @@ export const useBlogStore = create((set, get) => ({
     }
   },
 
+  // Delete article
+  deleteArticle: async (articleId) => {
+    try {
+      const response = await api.delete(`/blog/dashboard/articles/${articleId}`);
+      return response.data;
+    } catch (error) {
+      console.error('Failed to delete article:', error);
+      throw error;
+    }
+  },
+
   // Fetch LinkedIn posts
   fetchLinkedInPosts: async (page = 1, status = 'all') => {
     set({ linkedinPostsLoading: true });
@@ -150,6 +161,17 @@ export const useBlogStore = create((set, get) => ({
       return response.data;
     } catch (error) {
       console.error('Failed to publish LinkedIn post:', error);
+      throw error;
+    }
+  },
+
+  // Delete LinkedIn post
+  deleteLinkedInPost: async (postId) => {
+    try {
+      const response = await api.delete(`/blog/dashboard/linkedin-posts/${postId}`);
+      return response.data;
+    } catch (error) {
+      console.error('Failed to delete LinkedIn post:', error);
       throw error;
     }
   },

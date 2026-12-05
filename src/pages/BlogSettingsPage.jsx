@@ -189,7 +189,7 @@ function SettingsTab({
 // ============================================================
 // ARTICLES TAB COMPONENT
 // ============================================================
-function ArticlesTab({ articles, loading, total, page, totalPages, statusFilter, onFetch, onEdit, onPublish, onView }) {
+function ArticlesTab({ articles, loading, total, page, totalPages, statusFilter, onFetch, onEdit, onPublish, onView, onDelete }) {
   const [localStatusFilter, setLocalStatusFilter] = useState(statusFilter);
 
   useEffect(() => {
@@ -302,6 +302,12 @@ function ArticlesTab({ articles, loading, total, page, totalPages, statusFilter,
                         >
                           👁️ View
                         </button>
+                        <button
+                          onClick={() => onDelete(article._id)}
+                          className="px-3 py-1 text-sm text-red-600 border border-red-200 rounded-lg hover:bg-red-50"
+                        >
+                          🗑️ Delete
+                        </button>
                       </>
                     )}
                     {article.status === 'published' && (
@@ -313,6 +319,12 @@ function ArticlesTab({ articles, loading, total, page, totalPages, statusFilter,
                           👁️ View
                         </button>
                         <span className="text-sm text-green-600 px-3 py-1">✅ Published</span>
+                        <button
+                          onClick={() => onDelete(article._id)}
+                          className="px-3 py-1 text-sm text-red-600 border border-red-200 rounded-lg hover:bg-red-50"
+                        >
+                          🗑️ Delete
+                        </button>
                       </>
                     )}
                   </div>
@@ -351,7 +363,7 @@ function ArticlesTab({ articles, loading, total, page, totalPages, statusFilter,
 // ============================================================
 // LINKEDIN POSTS TAB COMPONENT
 // ============================================================
-function LinkedInPostsTab({ posts, loading, total, page, totalPages, statusFilter, onFetch, onEdit, onPublish, onView }) {
+function LinkedInPostsTab({ posts, loading, total, page, totalPages, statusFilter, onFetch, onEdit, onPublish, onView, onDelete }) {
   const [localStatusFilter, setLocalStatusFilter] = useState(statusFilter);
 
   useEffect(() => {
@@ -489,6 +501,12 @@ function LinkedInPostsTab({ posts, loading, total, page, totalPages, statusFilte
                           className="px-3 py-1 text-sm text-cyan-600 border border-cyan-200 rounded-lg hover:bg-cyan-50"
                         >
                           👁️ View
+                        </button>
+                        <button
+                          onClick={() => onDelete(post._id)}
+                          className="px-3 py-1 text-sm text-red-600 border border-red-200 rounded-lg hover:bg-red-50"
+                        >
+                          🗑️ Delete
                         </button>
                       </>
                     )}
@@ -1111,6 +1129,8 @@ export function BlogSettingsPage() {
     updateArticle,
     updateLinkedInPost,
     publishLinkedInPost,
+    deleteArticle,
+    deleteLinkedInPost,
   } = useBlogStore();
 
   // Local state for form inputs
@@ -1223,6 +1243,17 @@ export function BlogSettingsPage() {
     }
   };
 
+  const handleArticleDelete = async (articleId) => {
+    if (!confirm('Delete this article? This cannot be undone.')) return;
+    try {
+      await deleteArticle(articleId);
+      await fetchArticles(articlesPage, articlesStatusFilter);
+      showToast('Article deleted', 'success');
+    } catch (error) {
+      showToast('Failed to delete article', 'error');
+    }
+  };
+
   // LinkedIn post handlers
   const handleLinkedInEdit = (post) => {
     setSelectedLinkedInPost(post);
@@ -1253,6 +1284,17 @@ export function BlogSettingsPage() {
       showToast('LinkedIn post published successfully!', 'success');
     } catch (error) {
       showToast('Failed to publish LinkedIn post', 'error');
+    }
+  };
+
+  const handleLinkedInDelete = async (postId) => {
+    if (!confirm('Delete this LinkedIn post? This cannot be undone.')) return;
+    try {
+      await deleteLinkedInPost(postId);
+      await fetchLinkedInPosts(linkedinPostsPage, linkedinPostsStatusFilter);
+      showToast('LinkedIn post deleted', 'success');
+    } catch (error) {
+      showToast(error?.response?.data?.error || 'Failed to delete LinkedIn post', 'error');
     }
   };
 
@@ -1347,6 +1389,7 @@ export function BlogSettingsPage() {
           onEdit={handleArticleEdit}
           onPublish={handleArticlePublish}
           onView={handleArticleView}
+          onDelete={handleArticleDelete}
         />
       )}
 
@@ -1362,6 +1405,7 @@ export function BlogSettingsPage() {
           onEdit={handleLinkedInEdit}
           onPublish={handleLinkedInPublish}
           onView={handleLinkedInView}
+          onDelete={handleLinkedInDelete}
         />
       )}
 
