@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAgentStore } from '../../store/agentStore';
 import { useUIStore } from '../../store';
 import { api } from '../../services/api';
+import { templatesService } from '../../services/templates';
 
 // Roles that keep the original flat form (no LinkedIn/Email tabs).
 const EXCLUDED_ROLES = ['Custom Service Representative', 'SEO Manager'];
@@ -20,6 +21,7 @@ export function AgentForm({ agent, onClose, onSuccess }) {
   const [isGeneratingPersona, setIsGeneratingPersona] = useState(false);
   const [isGeneratingServices, setIsGeneratingServices] = useState(false);
   const [activeTab, setActiveTab] = useState('general');
+  const [templates, setTemplates] = useState([]);
 
   const defaultChannelLimit = {
     channel: 'linkedIn',
@@ -29,6 +31,8 @@ export function AgentForm({ agent, onClose, onSuccess }) {
     maxMessagesPerHour: 15,
     conversationMode: 'until_meeting',
     maxOutboundMessages: 0,
+    useFollowUpTemplate: false,
+    followUpTemplateId: '',
   };
 
   const [formData, setFormData] = useState({
@@ -64,6 +68,8 @@ export function AgentForm({ agent, onClose, onSuccess }) {
         typeof cl.maxConnectionsPerHour === 'number' ? cl.maxConnectionsPerHour : 5,
       maxMessagesPerHour:
         typeof cl.maxMessagesPerHour === 'number' ? cl.maxMessagesPerHour : 15,
+      useFollowUpTemplate: !!cl.useFollowUpTemplate,
+      followUpTemplateId: cl.followUpTemplateId || '',
     }));
 
     // Ensure a LinkedIn and an Email entry always exist (for the tabs).
@@ -99,6 +105,12 @@ export function AgentForm({ agent, onClose, onSuccess }) {
     }
   }, [agent]);
 
+  useEffect(() => {
+    templatesService.list().then((res) => {
+      if (res.success) setTemplates(res.templates);
+    });
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -125,6 +137,13 @@ export function AgentForm({ agent, onClose, onSuccess }) {
           );
           return;
         }
+      }
+      if (limit.useFollowUpTemplate && !limit.followUpTemplateId) {
+        showToast(
+          `Channel "${limit.channel}": select a template when "Use templated follow-ups" is enabled`,
+          'error'
+        );
+        return;
       }
     }
 
@@ -509,6 +528,7 @@ export function AgentForm({ agent, onClose, onSuccess }) {
   const renderChannelLimitCard = (channel, showConnections) => {
     const limit = getChannelLimit(channel);
     const set = (field, value) => setChannelLimit(channel, field, value);
+    const channelTemplates = templates.filter((t) => t.channel === channel);
 
     return (
       <div className="border border-gray-200 rounded-lg p-4 space-y-4 bg-gray-50">
@@ -603,6 +623,42 @@ export function AgentForm({ agent, onClose, onSuccess }) {
                 you manually set it to{' '}
                 <span className="font-mono">"In Conversation (Ignore Limits)"</span>.
               </p>
+            </div>
+          )}
+        </div>
+
+        <div className="pt-3 border-t border-gray-200">
+          <label className="flex items-center gap-2 text-xs font-medium text-gray-700 mb-2">
+            <input
+              type="checkbox"
+              checked={!!limit.useFollowUpTemplate}
+              onChange={(e) => set('useFollowUpTemplate', e.target.checked)}
+              className="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500"
+            />
+            Use templated follow-ups
+          </label>
+          <p className="text-[11px] text-gray-500 mb-2">
+            Send a fixed message sequence instead of AI-generated follow-ups. The first template
+            message is the opening; the rest are sent only while the prospect doesn't reply.
+          </p>
+          {limit.useFollowUpTemplate && (
+            <div>
+              <label className="block text-xs font-medium text-gray-600 mb-1">Template</label>
+              <select
+                value={limit.followUpTemplateId || ''}
+                onChange={(e) => set('followUpTemplateId', e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none bg-white"
+              >
+                <option value="">Select a template…</option>
+                {channelTemplates.map((t) => (
+                  <option key={t._id} value={t._id}>{t.name}</option>
+                ))}
+              </select>
+              {channelTemplates.length === 0 && (
+                <p className="text-[11px] text-gray-400 mt-1">
+                  No {channel === 'linkedIn' ? 'LinkedIn' : 'email'} templates yet — create one in the Templates page.
+                </p>
+              )}
             </div>
           )}
         </div>

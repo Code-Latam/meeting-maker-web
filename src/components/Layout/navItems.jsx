@@ -2,6 +2,7 @@ import {
   Bot,
   Activity,
   LayoutDashboard,
+  LayoutTemplate,
   Building2,
   Newspaper,
   Rocket,
@@ -22,7 +23,7 @@ export const navItems = [
   { id: 'boost', icon: Rocket, label: 'Boost', path: '/boost' },
   { id: 'ranking', icon: TrendingUp, label: 'Ranking', path: '/ranking' },
   { id: 'blog', icon: Newspaper, label: 'Blog & Post', path: '/blog' },
-  // { id: 'templates', icon: LayoutTemplate, label: 'Templates', path: '/templates' },
+  { id: 'templates', icon: LayoutTemplate, label: 'Templates', path: '/templates' },
   { id: 'about', icon: Info, label: 'About', path: '/about' },
 ];
 
@@ -32,7 +33,7 @@ export function filterNavItems({ isChildClient = false, isAgency = false } = {})
   let items = [...navItems];
 
   if (isChildClient) {
-    items = items.filter((i) => !['agents', 'manage-campaigns', 'ranking', 'about'].includes(i.id));
+    items = items.filter((i) => !['agents', 'manage-campaigns', 'ranking', 'about', 'templates'].includes(i.id));
   }
 
   if (isAgency) {

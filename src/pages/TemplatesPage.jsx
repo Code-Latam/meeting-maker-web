@@ -1,119 +1,52 @@
 // src/pages/TemplatesPage.jsx
 
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useUIStore } from '../store';
-import { api } from '../services/api';
+import { templatesService } from '../services/templates';
 import { LoadingSpinner } from '../components/Common/LoadingSpinner';
 import { Modal } from '../components/Common/Modal';
 
+const CHANNEL_LABELS = { linkedIn: 'LinkedIn', email: 'Email' };
+
+const CHANNEL_BADGE = {
+  linkedIn: 'bg-blue-100 text-blue-700',
+  email: 'bg-amber-100 text-amber-700',
+};
+
 export function TemplatesPage() {
-  const navigate = useNavigate();
   const { showToast } = useUIStore();
   const [templates, setTemplates] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingTemplate, setEditingTemplate] = useState(null);
+  const [saving, setSaving] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
-    template: '',
-    isDefault: false
+    channel: 'linkedIn',
+    messages: [''],
   });
-  const [saving, setSaving] = useState(false);
 
-  // Load templates
+  const loadTemplates = async () => {
+    setLoading(true);
+    const result = await templatesService.list();
+    if (result.success) {
+      setTemplates(result.templates);
+    } else {
+      showToast(result.error, 'error');
+    }
+    setLoading(false);
+  };
+
   useEffect(() => {
     loadTemplates();
   }, []);
 
-  const loadTemplates = async () => {
-    setLoading(true);
-    try {
-      // ✅ FIX: Added /api prefix
-      const response = await api.get('/api/templates');
-      setTemplates(response.data.templates || []);
-    } catch (error) {
-      console.error('Failed to load templates:', error);
-      showToast(error.response?.data?.error || 'Failed to load templates', 'error');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleCreate = async (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.template) {
-      showToast('Name and template are required', 'error');
-      return;
-    }
-
-    setSaving(true);
-    try {
-      // ✅ FIX: Added /api prefix
-      await api.post('/api/templates', formData);
-      showToast('Template created successfully', 'success');
-      setIsModalOpen(false);
-      resetForm();
-      await loadTemplates();
-    } catch (error) {
-      console.error('Failed to create template:', error);
-      showToast(error.response?.data?.error || 'Failed to create template', 'error');
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleUpdate = async (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.template) {
-      showToast('Name and template are required', 'error');
-      return;
-    }
-
-    setSaving(true);
-    try {
-      // ✅ FIX: Added /api prefix
-      await api.put(`/api/templates/${editingTemplate._id}`, formData);
-      showToast('Template updated successfully', 'success');
-      setIsModalOpen(false);
-      resetForm();
-      await loadTemplates();
-    } catch (error) {
-      console.error('Failed to update template:', error);
-      showToast(error.response?.data?.error || 'Failed to update template', 'error');
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleDelete = async (template) => {
-    if (!confirm(`Delete template "${template.name}"? This cannot be undone.`)) return;
-    
-    try {
-      // ✅ FIX: Added /api prefix
-      await api.delete(`/api/templates/${template._id}`);
-      showToast('Template deleted', 'success');
-      await loadTemplates();
-    } catch (error) {
-      console.error('Failed to delete template:', error);
-      showToast('Failed to delete template', 'error');
-    }
-  };
-
-  const handleSetDefault = async (template) => {
-    try {
-      // ✅ FIX: Added /api prefix
-      await api.put(`/api/templates/${template._id}/default`);
-      showToast(`${template.name} set as default`, 'success');
-      await loadTemplates();
-    } catch (error) {
-      console.error('Failed to set default:', error);
-      showToast('Failed to set default', 'error');
-    }
+  const resetForm = () => {
+    setFormData({ name: '', channel: 'linkedIn', messages: [''] });
+    setEditingTemplate(null);
   };
 
   const openCreateModal = () => {
-    setEditingTemplate(null);
     resetForm();
     setIsModalOpen(true);
   };
@@ -121,25 +54,83 @@ export function TemplatesPage() {
   const openEditModal = (template) => {
     setEditingTemplate(template);
     setFormData({
-      name: template.name,
-      template: template.template,
-      isDefault: template.isDefault || false
+      name: template.name || '',
+      channel: template.channel || 'linkedIn',
+      messages: template.messages?.length ? [...template.messages] : [''],
     });
     setIsModalOpen(true);
   };
 
-  const resetForm = () => {
-    setFormData({
-      name: '',
-      template: '',
-      isDefault: false
-    });
-    setEditingTemplate(null);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const name = (formData.name || '').trim();
+    const messages = formData.messages
+      .map((m) => (m || '').trim())
+      .filter((m) => m.length > 0);
+
+    if (!name) {
+      showToast('Template name is required', 'error');
+      return;
+    }
+    if (messages.length === 0) {
+      showToast('Add at least one message', 'error');
+      return;
+    }
+
+    setSaving(true);
+    const payload = { name, channel: formData.channel, messages };
+    const result = editingTemplate
+      ? await templatesService.update(editingTemplate._id, payload)
+      : await templatesService.create(payload);
+
+    if (result.success) {
+      showToast(editingTemplate ? 'Template updated successfully' : 'Template created successfully', 'success');
+      setIsModalOpen(false);
+      resetForm();
+      await loadTemplates();
+    } else {
+      showToast(result.error, 'error');
+    }
+    setSaving(false);
   };
 
-  // Preview template with sample data
-  const previewTemplate = (template) => {
-    return template.replace(/{firstName}/g, 'John');
+  const handleDelete = async (template) => {
+    if (!window.confirm(`Delete template "${template.name}"? This cannot be undone.`)) return;
+    const result = await templatesService.remove(template._id);
+    if (result.success) {
+      showToast('Template deleted', 'success');
+      await loadTemplates();
+    } else {
+      showToast(result.error, 'error');
+    }
+  };
+
+  const updateMessage = (index, value) => {
+    setFormData((prev) => {
+      const messages = [...prev.messages];
+      messages[index] = value;
+      return { ...prev, messages };
+    });
+  };
+
+  const addMessage = () =>
+    setFormData((prev) => ({ ...prev, messages: [...prev.messages, ''] }));
+
+  const removeMessage = (index) =>
+    setFormData((prev) => ({
+      ...prev,
+      messages: prev.messages.filter((_, i) => i !== index),
+    }));
+
+  const moveMessage = (index, dir) => {
+    setFormData((prev) => {
+      const target = index + dir;
+      if (target < 0 || target >= prev.messages.length) return prev;
+      const messages = [...prev.messages];
+      [messages[index], messages[target]] = [messages[target], messages[index]];
+      return { ...prev, messages };
+    });
   };
 
   if (loading) {
@@ -155,21 +146,12 @@ export function TemplatesPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">📝 Message Templates</h1>
+          <h1 className="text-2xl font-bold text-gray-900">📝 Templates</h1>
           <p className="text-sm text-gray-500">
-            Create and manage message templates for your campaigns.
+            Create per-channel follow-up message sequences. The first message is the opening; the
+            rest are sent only while the prospect doesn't reply.
           </p>
         </div>
-        <button
-          onClick={() => navigate('/')}
-          className="text-sm text-gray-500 hover:text-gray-700"
-        >
-          ← Back
-        </button>
-      </div>
-
-      {/* Action Button */}
-      <div className="mb-6">
         <button
           onClick={openCreateModal}
           className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
@@ -184,173 +166,172 @@ export function TemplatesPage() {
           <div className="text-4xl mb-3">📝</div>
           <p className="text-gray-500">No templates yet</p>
           <p className="text-sm text-gray-400 mt-1">
-            Create your first message template to use in campaigns.
+            Create a follow-up sequence for LinkedIn or Email, then enable it in an agent's channel tab.
           </p>
-          <button
-            onClick={openCreateModal}
-            className="mt-3 px-4 py-2 bg-primary-600 text-white rounded-lg text-sm hover:bg-primary-700 transition-colors"
-          >
-            + Create Template
-          </button>
         </div>
       ) : (
         <div className="space-y-4">
-          {templates.map((template) => {
-            const preview = previewTemplate(template.template);
-
-            return (
-              <div key={template._id} className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-semibold text-gray-900">{template.name}</h3>
-                      {template.isDefault && (
-                        <span className="text-xs bg-primary-100 text-primary-600 px-2 py-0.5 rounded-full">Default</span>
-                      )}
-                      {!template.isActive && (
-                        <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">Inactive</span>
-                      )}
-                    </div>
-
-                    {/* Template preview */}
-                    <div className="mt-2 p-3 bg-gray-50 rounded-lg border border-gray-200">
-                      <div className="text-xs text-gray-500 mb-1">Template:</div>
-                      <div className="text-sm text-gray-700 whitespace-pre-wrap">{template.template}</div>
-                    </div>
-
-                    {/* Variable indicator */}
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      <span className="text-xs text-gray-500">Variable:</span>
-                      <span className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded">
-                        {`{firstName}`}
+          {templates.map((template) => (
+            <div
+              key={template._id}
+              className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="font-semibold text-gray-900">{template.name}</h3>
+                    <span
+                      className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                        CHANNEL_BADGE[template.channel] || 'bg-gray-100 text-gray-600'
+                      }`}
+                    >
+                      {CHANNEL_LABELS[template.channel] || template.channel}
+                    </span>
+                    {!template.isActive && (
+                      <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">
+                        Inactive
                       </span>
-                    </div>
-
-                    {/* Preview with sample data */}
-                    <div className="mt-2 p-2 bg-green-50 rounded border border-green-200">
-                      <div className="text-xs text-green-600 mb-1">Preview:</div>
-                      <div className="text-sm text-gray-700">{preview}</div>
-                    </div>
-
-                    <div className="mt-2 text-xs text-gray-400">
-                      Created: {new Date(template.createdAt).toLocaleDateString()}
-                    </div>
+                    )}
                   </div>
 
-                  <div className="flex gap-2 ml-4 flex-shrink-0">
-                    {!template.isDefault && (
-                      <button
-                        onClick={() => handleSetDefault(template)}
-                        className="px-3 py-1 text-sm text-primary-600 border border-primary-200 rounded-lg hover:bg-primary-50 transition-colors"
-                      >
-                        ⭐ Set Default
-                      </button>
-                    )}
-                    <button
-                      onClick={() => openEditModal(template)}
-                      className="px-3 py-1 text-sm text-blue-600 border border-blue-200 rounded-lg hover:bg-blue-50 transition-colors"
-                    >
-                      ✏️ Edit
-                    </button>
-                    <button
-                      onClick={() => handleDelete(template)}
-                      className="px-3 py-1 text-sm text-red-600 border border-red-200 rounded-lg hover:bg-red-50 transition-colors"
-                    >
-                      🗑️ Delete
-                    </button>
+                  <div className="mt-2 space-y-1">
+                    {(template.messages || []).map((msg, i) => (
+                      <div key={i} className="flex gap-2 text-sm">
+                        <span className="text-gray-400 shrink-0 w-20">
+                          {i === 0 ? 'Opening' : `Follow-up ${i}`}
+                        </span>
+                        <span className="text-gray-700 whitespace-pre-wrap break-words">
+                          {msg}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-2 text-xs text-gray-400">
+                    Created: {new Date(template.createdAt).toLocaleDateString()}
                   </div>
                 </div>
+
+                <div className="flex gap-2 flex-shrink-0">
+                  <button
+                    onClick={() => openEditModal(template)}
+                    className="px-3 py-1 text-sm text-blue-600 border border-blue-200 rounded-lg hover:bg-blue-50 transition-colors"
+                  >
+                    ✏️ Edit
+                  </button>
+                  <button
+                    onClick={() => handleDelete(template)}
+                    className="px-3 py-1 text-sm text-red-600 border border-red-200 rounded-lg hover:bg-red-50 transition-colors"
+                  >
+                    🗑️ Delete
+                  </button>
+                </div>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       )}
 
       {/* Create/Edit Modal */}
       <Modal
         isOpen={isModalOpen}
-        onClose={() => { setIsModalOpen(false); resetForm(); }}
+        onClose={() => {
+          setIsModalOpen(false);
+          resetForm();
+        }}
         title={editingTemplate ? 'Edit Template' : 'Create Template'}
         maxWidth="lg"
         closeOnOutsideClick={false}
       >
-        <form onSubmit={editingTemplate ? handleUpdate : handleCreate} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Template Name *
-            </label>
-            <input
-              type="text"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="input"
-              placeholder="e.g., Cold Outreach"
-              required
-            />
+        <form onSubmit={handleSubmit} className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Template Name *
+              </label>
+              <input
+                type="text"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="input"
+                placeholder="e.g., Cold Outreach"
+                required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Channel *</label>
+              <select
+                value={formData.channel}
+                onChange={(e) => setFormData({ ...formData, channel: e.target.value })}
+                className="input"
+              >
+                <option value="linkedIn">LinkedIn</option>
+                <option value="email">Email</option>
+              </select>
+            </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Message Template *
-            </label>
-            <textarea
-              value={formData.template}
-              onChange={(e) => setFormData({ ...formData, template: e.target.value })}
-              rows={6}
-              className="input font-mono text-sm"
-              placeholder="Hi {firstName}, I noticed you're a great fit for..."
-              required
-            />
-            <div className="mt-2">
-              <span className="text-xs text-gray-500">Available variable:</span>
-              <div className="flex flex-wrap gap-1 mt-1">
+            <div className="flex items-center justify-between mb-2">
+              <label className="text-sm font-medium text-gray-700">Message sequence</label>
+              <button
+                type="button"
+                onClick={addMessage}
+                className="text-sm text-primary-600 hover:text-primary-700"
+              >
+                + Add Message
+              </button>
+            </div>
+            <p className="text-xs text-gray-500 mb-3">
+              Message #1 is the opening message. Each following message is sent only if the
+              prospect doesn't reply to the previous one.
+            </p>
+
+            {formData.messages.map((message, index) => (
+              <div key={index} className="flex gap-2 mb-2 items-start">
+                <div className="flex flex-col gap-1 mt-1">
+                  <button
+                    type="button"
+                    onClick={() => moveMessage(index, -1)}
+                    disabled={index === 0}
+                    className="text-gray-400 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed text-xs leading-none"
+                    title="Move up"
+                  >
+                    ▲
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => moveMessage(index, 1)}
+                    disabled={index === formData.messages.length - 1}
+                    className="text-gray-400 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed text-xs leading-none"
+                    title="Move down"
+                  >
+                    ▼
+                  </button>
+                </div>
+                <div className="flex-1">
+                  <label className="block text-xs font-medium text-gray-500 mb-1">
+                    {index === 0 ? 'Opening message' : `Follow-up ${index}`}
+                  </label>
+                  <textarea
+                    value={message}
+                    onChange={(e) => updateMessage(index, e.target.value)}
+                    rows={2}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none resize-y"
+                    placeholder="Write your message..."
+                  />
+                </div>
                 <button
                   type="button"
-                  onClick={() => {
-                    const textarea = document.querySelector('textarea');
-                    if (textarea) {
-                      const start = textarea.selectionStart;
-                      const end = textarea.selectionEnd;
-                      const newText = formData.template.substring(0, start) + `{firstName}` + formData.template.substring(end);
-                      setFormData({ ...formData, template: newText });
-                      setTimeout(() => {
-                        textarea.focus();
-                        textarea.selectionStart = start + 11;
-                        textarea.selectionEnd = start + 11;
-                      }, 10);
-                    }
-                  }}
-                  className="text-xs bg-gray-100 hover:bg-gray-200 text-gray-600 px-2 py-0.5 rounded transition-colors"
+                  onClick={() => removeMessage(index)}
+                  disabled={formData.messages.length === 1}
+                  className="mt-6 px-2 py-1 text-gray-400 hover:text-red-500 disabled:opacity-30 disabled:cursor-not-allowed"
+                  title="Remove"
                 >
-                  {`{firstName}`}
+                  ✕
                 </button>
               </div>
-            </div>
-            <p className="text-xs text-gray-400 mt-1">
-              Click the variable to insert it at the cursor position. It will be replaced with the person's first name.
-            </p>
-          </div>
-
-          {formData.template && (
-            <div className="p-3 bg-green-50 rounded-lg border border-green-200">
-              <div className="text-xs text-green-600 font-medium mb-1">Preview with sample data:</div>
-              <div className="text-sm text-gray-700 whitespace-pre-wrap">
-                {previewTemplate(formData.template)}
-              </div>
-            </div>
-          )}
-
-          <div className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              id="isDefault"
-              checked={formData.isDefault}
-              onChange={(e) => setFormData({ ...formData, isDefault: e.target.checked })}
-              className="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500"
-            />
-            <label htmlFor="isDefault" className="text-sm text-gray-700">
-              Set as default template
-            </label>
+            ))}
           </div>
 
           <div className="flex gap-3 pt-4 border-t border-gray-200">
@@ -359,11 +340,14 @@ export function TemplatesPage() {
               disabled={saving}
               className="flex-1 py-2.5 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors disabled:opacity-50 font-medium"
             >
-              {saving ? 'Saving...' : (editingTemplate ? 'Update Template' : 'Create Template')}
+              {saving ? 'Saving...' : editingTemplate ? 'Update Template' : 'Create Template'}
             </button>
             <button
               type="button"
-              onClick={() => { setIsModalOpen(false); resetForm(); }}
+              onClick={() => {
+                setIsModalOpen(false);
+                resetForm();
+              }}
               className="flex-1 py-2.5 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors font-medium"
             >
               Cancel
