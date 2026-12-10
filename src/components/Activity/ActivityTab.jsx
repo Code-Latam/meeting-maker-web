@@ -49,7 +49,7 @@ export function ActivityTab() {
         timeRange: effectiveTimeRange,
         channel: searchQuery.trim() ? 'all' : channel, // When searching, search all channels
         direction: searchQuery.trim() ? 'all' : direction, // When searching, search all directions
-        limit: 20,
+        limit: 40,
         cursor: cursor || null,
         search: searchQuery
       });

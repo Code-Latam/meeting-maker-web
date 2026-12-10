@@ -5,7 +5,8 @@ const TIME_RANGES = [
   { value: 'yesterday', label: 'Yesterday' },
   { value: 'last_3_days', label: '3 Days' },
   { value: 'last_7_days', label: '7 Days' },
-  { value: 'last_30_days', label: '30 Days' }
+  { value: 'last_30_days', label: '30 Days' },
+  { value: 'last_60_days', label: '60 Days' }
 ];
 
 const CHANNELS = [
