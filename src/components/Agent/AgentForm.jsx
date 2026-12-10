@@ -449,26 +449,6 @@ export function AgentForm({ agent, onClose, onSuccess }) {
           placeholder="https://calendly.com/..."
         />
       </div>
-    </>
-  );
-
-  const renderEmailSettings = () => (
-    <>
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Email Signature
-        </label>
-        <textarea
-          value={formData.emailSignature}
-          onChange={(e) => handleChange('emailSignature', e.target.value)}
-          rows={4}
-          className="input resize-y"
-          placeholder="Best regards,&#10;John Doe&#10;Founder, Company Name&#10;https://www.yourdomain.com"
-        />
-        <p className="text-xs text-gray-500 mt-1">
-          This signature will be appended to all emails sent by this agent.
-        </p>
-      </div>
 
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -500,6 +480,26 @@ export function AgentForm({ agent, onClose, onSuccess }) {
         />
         <p className="text-xs text-gray-500 mt-1">
           Days to wait before sending a follow-up when no reply.
+        </p>
+      </div>
+    </>
+  );
+
+  const renderEmailSettings = () => (
+    <>
+      <div>
+        <label className="block text-sm font-medium text-gray-700 mb-1">
+          Email Signature
+        </label>
+        <textarea
+          value={formData.emailSignature}
+          onChange={(e) => handleChange('emailSignature', e.target.value)}
+          rows={4}
+          className="input resize-y"
+          placeholder="Best regards,&#10;John Doe&#10;Founder, Company Name&#10;https://www.yourdomain.com"
+        />
+        <p className="text-xs text-gray-500 mt-1">
+          This signature will be appended to all emails sent by this agent.
         </p>
       </div>
     </>
