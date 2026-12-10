@@ -19,7 +19,7 @@ export function ActivityTab() {
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
   
   // Filters
-  const [timeRange, setTimeRange] = useState('last_7_days');
+  const [timeRange, setTimeRange] = useState('today');
   const [channel, setChannel] = useState('all');
   const [direction, setDirection] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
