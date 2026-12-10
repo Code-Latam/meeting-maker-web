@@ -188,15 +188,10 @@ export const activityService = {
    */
   groupActivitiesByDate(activities) {
     const groups = {};
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const todayStr = today.toISOString().split('T')[0];
 
     activities.forEach(activity => {
-      const date = new Date(activity.sentAt);
-      date.setHours(0, 0, 0, 0);
-      const dateKey = date.toISOString().split('T')[0];
-      
+      const dateKey = activity.dateKey || new Date(activity.sentAt).toISOString().split('T')[0];
+
       if (!groups[dateKey]) {
         groups[dateKey] = [];
       }

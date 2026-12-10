@@ -4,7 +4,7 @@ import { activityService } from '../../services/activity';
 
 export function ActivityGroup({ dateKey, activities, onActivityClick }) {
   const [expanded, setExpanded] = useState(true);
-  const groupLabel = activityService.getGroupLabel(dateKey);
+  const groupLabel = activities[0]?.dateLabel || activityService.getGroupLabel(dateKey);
   const count = activities.length;
 
   const toggleExpand = () => {
