@@ -284,7 +284,9 @@ export function TemplatesPage() {
             </div>
             <p className="text-xs text-gray-500 mb-3">
               Message #1 is the opening message. Each following message is sent only if the
-              prospect doesn't reply to the previous one.
+              prospect doesn't reply to the previous one. Use{' '}
+              <code className="bg-gray-100 px-1 rounded">{'{firstName}'}</code> to personalize
+              with the prospect's first name.
             </p>
 
             {formData.messages.map((message, index) => (
@@ -320,6 +322,15 @@ export function TemplatesPage() {
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none resize-y"
                     placeholder="Write your message..."
                   />
+                  <div className="mt-1">
+                    <button
+                      type="button"
+                      onClick={() => updateMessage(index, `${message ? message + ' ' : ''}{firstName}`)}
+                      className="text-[11px] text-primary-600 hover:text-primary-700"
+                    >
+                      Insert {'{firstName}'}
+                    </button>
+                  </div>
                 </div>
                 <button
                   type="button"
