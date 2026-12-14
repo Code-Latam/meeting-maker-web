@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ActivityTab } from '../components/Activity/ActivityTab';
 import { ConversionsTab } from '../components/Tabs/ConversionsTab';
+import { MessagesApprovalTab } from '../components/Activity/MessagesApprovalTab';
 
 export function ActivityPage() {
   const [tab, setTab] = useState('activity');
@@ -30,11 +31,23 @@ export function ActivityPage() {
           >
             Conversions
           </button>
+          <button
+            onClick={() => setTab('approvals')}
+            className={`px-4 py-2 text-sm font-medium transition-colors ${
+              tab === 'approvals'
+                ? 'text-primary-600 border-b-2 border-primary-600'
+                : 'text-gray-500 hover:text-gray-700'
+            }`}
+          >
+            Messages Approval
+          </button>
         </div>
       </div>
 
       {/* Content */}
-      {tab === 'activity' ? <ActivityTab /> : <ConversionsTab />}
+      {tab === 'activity' && <ActivityTab />}
+      {tab === 'conversions' && <ConversionsTab />}
+      {tab === 'approvals' && <MessagesApprovalTab />}
     </div>
   );
 }

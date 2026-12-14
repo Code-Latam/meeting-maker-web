@@ -33,6 +33,7 @@ export function AgentForm({ agent, onClose, onSuccess }) {
     maxOutboundMessages: 0,
     useFollowUpTemplate: false,
     followUpTemplateId: '',
+    requireMessageApproval: false,
   };
 
   const [formData, setFormData] = useState({
@@ -71,6 +72,7 @@ export function AgentForm({ agent, onClose, onSuccess }) {
         typeof cl.maxMessagesPerHour === 'number' ? cl.maxMessagesPerHour : 15,
       useFollowUpTemplate: !!cl.useFollowUpTemplate,
       followUpTemplateId: cl.followUpTemplateId || '',
+      requireMessageApproval: !!cl.requireMessageApproval,
     }));
 
     // Ensure a LinkedIn and an Email entry always exist (for the tabs).
@@ -627,6 +629,24 @@ export function AgentForm({ agent, onClose, onSuccess }) {
               </p>
             </div>
           )}
+        </div>
+
+        <div className="pt-3 border-t border-gray-200">
+          <label className="flex items-center gap-2 text-xs font-medium text-gray-700 mb-2">
+            <input
+              type="checkbox"
+              checked={!!limit.requireMessageApproval}
+              onChange={(e) => set('requireMessageApproval', e.target.checked)}
+              className="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500"
+            />
+            Require approval before sending
+          </label>
+          <p className="text-[11px] text-gray-500">
+            AI-generated and templated {channel === 'linkedIn' ? 'messages' : 'emails'} wait for
+            your approval in <strong>Activity → Messages Approval</strong> before being sent.
+            Turning this off discards anything still pending and the agent resumes automatic
+            sending.
+          </p>
         </div>
 
         <div className="pt-3 border-t border-gray-200">
