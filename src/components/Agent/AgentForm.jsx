@@ -44,6 +44,7 @@ export function AgentForm({ agent, onClose, onSuccess }) {
     maxFollowUps: 3,
     followUpDays: 2,
     emailSignature: '',
+    profileEngagementEnabled: false,
     primaryGoal: {
       type: '',
       label: '',
@@ -94,6 +95,7 @@ export function AgentForm({ agent, onClose, onSuccess }) {
         maxFollowUps: agent.maxFollowUps || 3,
         followUpDays: agent.followUpDays || 2,
         emailSignature: agent.emailSignature || '',
+        profileEngagementEnabled: !!agent.profileEngagementEnabled,
         primaryGoal:
           agent.primaryGoal || { type: '', label: '', fulfillmentLink: '' },
         services: agent.services || [],
@@ -890,6 +892,30 @@ export function AgentForm({ agent, onClose, onSuccess }) {
                 <strong>conversation strategy</strong> controls how far the agent carries
                 each conversation.
               </p>
+
+              <div className="border border-gray-200 rounded-lg p-4 mb-3 bg-gray-50">
+                <label className="flex items-center gap-2 text-xs font-medium text-gray-700">
+                  <input
+                    type="checkbox"
+                    checked={!!formData.profileEngagementEnabled}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        profileEngagementEnabled: e.target.checked,
+                      }))
+                    }
+                    className="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500"
+                  />
+                  Profile engagement (visit, like &amp; comment)
+                </label>
+                <p className="text-[11px] text-gray-500 mt-1">
+                  When the agent sends a connection request, it also visits the
+                  prospect's profile and likes + comments with AI on their latest
+                  post. If the engagement fails, the connection request still goes
+                  out.
+                </p>
+              </div>
+
               {renderChannelLimitCard('linkedIn', true)}
             </div>
           )}
