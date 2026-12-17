@@ -1972,9 +1972,8 @@ const handleSearchInfluencers = async () => {
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
             <p className="text-sm font-medium text-blue-800">📌 How it works:</p>
             <ul className="mt-2 text-sm text-blue-700 list-disc list-inside space-y-1">
-              <li>Sends to everyone with an email address across all clients (not just your own)</li>
               <li>Only sends to people who haven't received an email in this campaign before</li>
-              <li>Emails are sent via Resend with the agent's email signature appended</li>
+              <li>Emails are sent with the agent's email signature appended</li>
               <li>Addresses that fail email verification are skipped automatically</li>
               <li>Processes regularly with up to your daily limit</li>
               <li>Once completed, the campaign can only have its name modified</li>
