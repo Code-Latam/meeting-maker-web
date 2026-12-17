@@ -112,7 +112,11 @@ export const campaignsService = {
   async getAiCampaign(agentId) {
     try {
       const response = await api.get(`/lead-campaigns/ai-campaigns/agent/${agentId}`);
-      return { success: true, campaign: response.data.campaign };
+      // Backend returns { campaigns: [...] } (one per channel) plus legacy { campaign }
+      const campaigns = Array.isArray(response.data.campaigns)
+        ? response.data.campaigns
+        : (response.data.campaign ? [response.data.campaign] : []);
+      return { success: true, campaigns };
     } catch (error) {
       return {
         success: false,

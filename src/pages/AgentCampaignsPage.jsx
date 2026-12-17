@@ -13,11 +13,12 @@ export function AgentCampaignsPage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('ai'); // 'ai' | 'search' | 'post'
 
-  // AI Campaign (one per agent, singleton)
-  const [aiCampaign, setAiCampaign] = useState(null);
+  // AI Campaign (one per agent PER CHANNEL — LinkedIn and Email can coexist)
+  const [aiCampaigns, setAiCampaigns] = useState([]);
   const [aiLoading, setAiLoading] = useState(true);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
   const [isAiEditModalOpen, setIsAiEditModalOpen] = useState(false);
+  const [editingAiCampaign, setEditingAiCampaign] = useState(null);
   const [aiFormData, setAiFormData] = useState({
     name: '',
     dailyLimit: 10,
@@ -100,7 +101,7 @@ export function AgentCampaignsPage() {
     setAiLoading(true);
     const result = await campaignsService.getAiCampaign(agentId);
     if (result.success) {
-      setAiCampaign(result.campaign);
+      setAiCampaigns(result.campaigns);
     }
     setAiLoading(false);
   };
@@ -413,6 +414,7 @@ export function AgentCampaignsPage() {
     });
   };
 
+  // Edit-modal location toggles operate on editingAiCampaign's locations
   const handleAiEditLocationToggle = (title) => {
     setAiEditFormData(prev => {
       const current = prev.targetLocations || [];
@@ -458,13 +460,14 @@ export function AgentCampaignsPage() {
     }
   };
 
-  const handleAiEditOpen = () => {
-    if (!aiCampaign) return;
+  const handleAiEditOpen = (campaign) => {
+    if (!campaign) return;
+    setEditingAiCampaign(campaign);
     setAiEditFormData({
-      name: aiCampaign.name,
-      dailyLimit: aiCampaign.dailyLimit,
-      channel: aiCampaign.channel || 'linkedin',
-      targetLocations: aiCampaign.targetLocations || []
+      name: campaign.name,
+      dailyLimit: campaign.dailyLimit,
+      channel: campaign.channel || 'linkedin',
+      targetLocations: campaign.targetLocations || []
     });
     setIsAiEditModalOpen(true);
   };
@@ -472,7 +475,7 @@ export function AgentCampaignsPage() {
   const handleAiEditSubmit = async (e) => {
     e.preventDefault();
 
-    if (!aiCampaign) return;
+    if (!editingAiCampaign) return;
 
     const trimmedName = aiEditFormData.name?.trim();
     if (!trimmedName) {
@@ -491,16 +494,16 @@ export function AgentCampaignsPage() {
 
     // If nothing changed, just close the modal
     if (
-      trimmedName === aiCampaign.name &&
-      limit === aiCampaign.dailyLimit &&
-      selectedChannel === (aiCampaign.channel || 'linkedin') &&
-      JSON.stringify(selectedLocations) === JSON.stringify(aiCampaign.targetLocations || [])
+      trimmedName === editingAiCampaign.name &&
+      limit === editingAiCampaign.dailyLimit &&
+      selectedChannel === (editingAiCampaign.channel || 'linkedin') &&
+      JSON.stringify(selectedLocations) === JSON.stringify(editingAiCampaign.targetLocations || [])
     ) {
       setIsAiEditModalOpen(false);
       return;
     }
 
-    const result = await campaignsService.updateAiCampaign(aiCampaign._id, {
+    const result = await campaignsService.updateAiCampaign(editingAiCampaign._id, {
       name: trimmedName,
       dailyLimit: limit,
       channel: selectedChannel,
@@ -510,23 +513,24 @@ export function AgentCampaignsPage() {
     if (result.success) {
       showToast('AI campaign updated', 'success');
       setIsAiEditModalOpen(false);
-      setAiCampaign(result.campaign);
+      setEditingAiCampaign(null);
+      await loadAiCampaign();
     } else {
       showToast(result.error || 'Failed to update AI campaign', 'error');
     }
   };
 
-  const handleAiToggle = async () => {
-    if (!aiCampaign) return;
+  const handleAiToggle = async (campaign) => {
+    if (!campaign) return;
 
-    const newStatus = aiCampaign.status === 'active' ? 'paused' : 'active';
-    const result = await campaignsService.updateAiCampaign(aiCampaign._id, {
+    const newStatus = campaign.status === 'active' ? 'paused' : 'active';
+    const result = await campaignsService.updateAiCampaign(campaign._id, {
       status: newStatus
     });
 
     if (result.success) {
       showToast(`AI campaign ${newStatus === 'active' ? 'resumed' : 'paused'}`, 'success');
-      setAiCampaign(result.campaign);
+      await loadAiCampaign();
     } else {
       showToast(result.error || 'Failed to update AI campaign', 'error');
     }
@@ -615,13 +619,13 @@ export function AgentCampaignsPage() {
     }
 
     // Empty state — no AI campaign yet
-    if (!aiCampaign) {
+    if (aiCampaigns.length === 0) {
       return (
         <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
           <div className="text-4xl mb-3">🤖</div>
           <p className="text-gray-600 font-medium mb-1">No AI campaign yet</p>
           <p className="text-gray-500 text-sm mb-4">
-            AI campaigns run autonomously with a daily lead target. Only one per agent.
+            AI campaigns run autonomously with a daily lead target. One per channel (LinkedIn + Email).
           </p>
           <button
             onClick={() => {
@@ -636,82 +640,88 @@ export function AgentCampaignsPage() {
       );
     }
 
-    // Populated state
-    const stats = aiCampaign.stats || {};
-    const dailyProcessed = aiCampaign.dailyProcessed || 0;
-    const dailyLimit = aiCampaign.dailyLimit || 30;
-    const channel = aiCampaign.channel || 'linkedin';
-
+    // Populated state — one card per campaign (LinkedIn and Email can coexist)
     return (
-      <div className="bg-white rounded-lg border-2 border-primary-100 p-5 hover:shadow-md transition-shadow">
-        {/* Header */}
-        <div className="flex items-start justify-between">
-          <div>
-            <h3 className="font-semibold text-gray-900 flex items-center gap-2">
-              🤖 {aiCampaign.name}
-            </h3>
-            <div className="mt-1 flex items-center gap-2">
-              <span className={`inline-block px-2 py-0.5 text-xs rounded-full ${getStatusClass(aiCampaign.status)}`}>
-                {aiCampaign.status.charAt(0).toUpperCase() + aiCampaign.status.slice(1)}
-              </span>
-              <span className="text-xs text-gray-500">
-                {channel === 'email' ? '📧 Email' : '🔗 LinkedIn'}
-              </span>
-              <span className="text-xs text-gray-400">· AI-driven campaign</span>
+      <div className="space-y-4">
+        {aiCampaigns.map((aiCampaign) => {
+          const stats = aiCampaign.stats || {};
+          const dailyProcessed = aiCampaign.dailyProcessed || 0;
+          const dailyLimit = aiCampaign.dailyLimit || 30;
+          const channel = aiCampaign.channel || 'linkedin';
+
+          return (
+            <div key={aiCampaign._id} className="bg-white rounded-lg border-2 border-primary-100 p-5 hover:shadow-md transition-shadow">
+              {/* Header */}
+              <div className="flex items-start justify-between">
+                <div>
+                  <h3 className="font-semibold text-gray-900 flex items-center gap-2">
+                    🤖 {aiCampaign.name}
+                  </h3>
+                  <div className="mt-1 flex items-center gap-2">
+                    <span className={`inline-block px-2 py-0.5 text-xs rounded-full ${getStatusClass(aiCampaign.status)}`}>
+                      {aiCampaign.status.charAt(0).toUpperCase() + aiCampaign.status.slice(1)}
+                    </span>
+                    <span className="text-xs text-gray-500">
+                      {channel === 'email' ? '📧 Email' : '🔗 LinkedIn'}
+                    </span>
+                    <span className="text-xs text-gray-400">· AI-driven campaign</span>
+                  </div>
+                  <p className="mt-1 text-xs text-gray-500">
+                    🌎 {(aiCampaign.targetLocations || []).length > 0
+                      ? aiCampaign.targetLocations.join(', ')
+                      : 'All countries'}
+                  </p>
+                </div>
+
+                <div className="text-right">
+                  <p className="text-xs text-gray-500 mb-0.5">Daily Lead Target</p>
+                  <p className="text-lg font-semibold text-gray-800">{dailyLimit}</p>
+                  <p className="text-xs text-gray-400">leads / day</p>
+                </div>
+              </div>
+
+              {/* Stats Row */}
+              <div className="mt-4 border-t border-gray-100 pt-3 text-sm">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-gray-600">
+                  <span title="Raw profiles returned by search (cumulative)">
+                    📊 Found <strong className="text-gray-800">{stats.leadsFound || 0}</strong>
+                  </span>
+                  <span className="text-gray-300">→</span>
+                  <span title="Passed AI confidence threshold (cumulative)">
+                    ✅ Qualified <strong className="text-gray-800">{stats.leadsQualified || 0}</strong>
+                  </span>
+                  <span className="text-gray-300">→</span>
+                  <span title="Net-new contacts added to Meeting Maker (cumulative)">
+                    ➕ Added <strong className="text-gray-800">{stats.leadsAdded || 0}</strong>
+                  </span>
+                  <span className="ml-auto text-gray-500" title="Leads added today / daily target">
+                    📅 {dailyProcessed} / {dailyLimit} today
+                  </span>
+                </div>
+              </div>
+
+              {/* Actions — no delete, by design */}
+              <div className="mt-4 flex gap-2 justify-end">
+                <button
+                  onClick={() => handleAiEditOpen(aiCampaign)}
+                  className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                  ✏️ Edit
+                </button>
+                <button
+                  onClick={() => handleAiToggle(aiCampaign)}
+                  className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                  {aiCampaign.status === 'active' ? '⏸️ Pause' : '▶️ Resume'}
+                </button>
+              </div>
+
+              <p className="mt-3 text-xs text-gray-400 italic">
+                This campaign cannot be deleted. Pause it instead.
+              </p>
             </div>
-            <p className="mt-1 text-xs text-gray-500">
-              🌎 {(aiCampaign.targetLocations || []).length > 0
-                ? aiCampaign.targetLocations.join(', ')
-                : 'All countries'}
-            </p>
-          </div>
-
-          <div className="text-right">
-            <p className="text-xs text-gray-500 mb-0.5">Daily Lead Target</p>
-            <p className="text-lg font-semibold text-gray-800">{dailyLimit}</p>
-            <p className="text-xs text-gray-400">leads / day</p>
-          </div>
-        </div>
-
-        {/* Stats Row */}
-        <div className="mt-4 border-t border-gray-100 pt-3 text-sm">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-gray-600">
-            <span title="Raw LinkedIn profiles returned by search (cumulative)">
-              📊 Found <strong className="text-gray-800">{stats.leadsFound || 0}</strong>
-            </span>
-            <span className="text-gray-300">→</span>
-            <span title="Passed AI confidence threshold (cumulative)">
-              ✅ Qualified <strong className="text-gray-800">{stats.leadsQualified || 0}</strong>
-            </span>
-            <span className="text-gray-300">→</span>
-            <span title="Net-new contacts added to Meeting Maker (cumulative)">
-              ➕ Added <strong className="text-gray-800">{stats.leadsAdded || 0}</strong>
-            </span>
-            <span className="ml-auto text-gray-500" title="Leads added today / daily target">
-              📅 {dailyProcessed} / {dailyLimit} today
-            </span>
-          </div>
-        </div>
-
-        {/* Actions — no delete, by design */}
-        <div className="mt-4 flex gap-2 justify-end">
-          <button
-            onClick={handleAiEditOpen}
-            className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-          >
-            ✏️ Edit
-          </button>
-          <button
-            onClick={handleAiToggle}
-            className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-          >
-            {aiCampaign.status === 'active' ? '⏸️ Pause' : '▶️ Resume'}
-          </button>
-        </div>
-
-        <p className="mt-3 text-xs text-gray-400 italic">
-          This campaign cannot be deleted. Pause it instead.
-        </p>
+          );
+        })}
       </div>
     );
   };
@@ -984,11 +994,24 @@ export function AgentCampaignsPage() {
     return <LoadingSpinner />;
   }
 
+  // AI tab: show the create button while at least one channel slot is free
+  // (one AI campaign per agent per channel — LinkedIn + Email)
+  const hasFreeAiChannel =
+    !aiCampaigns.some(c => (c.channel || 'linkedin') === 'linkedin') ||
+    !aiCampaigns.some(c => (c.channel || 'linkedin') === 'email');
+
   // Show the header button only when it makes sense
   const showHeaderButton =
     activeTab === 'search' ||
     activeTab === 'post' ||
-    (activeTab === 'ai' && !aiCampaign);
+    (activeTab === 'ai' && hasFreeAiChannel);
+
+  const openAiCreateModal = () => {
+    const hasLinkedIn = aiCampaigns.some(c => (c.channel || 'linkedin') === 'linkedin');
+    const firstFreeChannel = hasLinkedIn ? 'email' : 'linkedin';
+    setAiFormData({ name: 'AI Campaign', dailyLimit: 10, channel: firstFreeChannel, targetLocations: [] });
+    setIsAiModalOpen(true);
+  };
 
   return (
     <div className="space-y-4">
@@ -1008,8 +1031,7 @@ export function AgentCampaignsPage() {
           <button
             onClick={() => {
               if (activeTab === 'ai') {
-                setAiFormData({ name: 'AI Campaign', dailyLimit: 10, channel: 'linkedin', targetLocations: [] });
-                setIsAiModalOpen(true);
+                openAiCreateModal();
               } else {
                 setModalType(activeTab === 'search' ? 'search' : 'post');
                 setIsModalOpen(true);
@@ -1079,7 +1101,7 @@ export function AgentCampaignsPage() {
         <form onSubmit={handleAiCreate} className="space-y-4">
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-sm text-blue-800">
             🤖 An AI campaign runs autonomously. It generates leads on its own using the
-            agent's configuration. Only one can exist per agent, and it cannot be deleted.
+            agent's configuration. One per channel per agent (LinkedIn + Email), and it cannot be deleted.
           </div>
 
           <div>
@@ -1180,7 +1202,7 @@ export function AgentCampaignsPage() {
       {/* ===================================================== */}
       <Modal
         isOpen={isAiEditModalOpen}
-        onClose={() => setIsAiEditModalOpen(false)}
+        onClose={() => { setIsAiEditModalOpen(false); setEditingAiCampaign(null); }}
         title="Edit AI Campaign"
         maxWidth="md"
       >
