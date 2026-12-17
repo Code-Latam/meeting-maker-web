@@ -355,6 +355,58 @@ export const campaignsService = {
     }
   },
 
+  // =====================================================
+  // MARKET EMAIL CAMPAIGNS (Message to People with Emails — cross-client)
+  // =====================================================
+
+  async getMarketEmailCampaigns(agentId) {
+    try {
+      const response = await api.get(`/lead-campaigns/market-email/agent/${agentId}`);
+      return { success: true, campaigns: response.data.campaigns || [] };
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.error || 'Failed to fetch market email campaigns'
+      };
+    }
+  },
+
+  async createMarketEmailCampaign(data) {
+    try {
+      const response = await api.post('/lead-campaigns/market-email', data);
+      return { success: true, campaign: response.data.campaign };
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.error || 'Failed to create market email campaign'
+      };
+    }
+  },
+
+  async updateMarketEmailCampaign(id, data) {
+    try {
+      const response = await api.patch(`/lead-campaigns/market-email/${id}`, data);
+      return { success: true, campaign: response.data.campaign };
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.error || 'Failed to update market email campaign'
+      };
+    }
+  },
+
+  async deleteMarketEmailCampaign(id) {
+    try {
+      await api.delete(`/lead-campaigns/market-email/${id}`);
+      return { success: true };
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.error || 'Failed to delete market email campaign'
+      };
+    }
+  },
+
   // Send a message to selected deal contacts (LinkedIn or Email)
   async sendToDealContacts(data) {
     try {

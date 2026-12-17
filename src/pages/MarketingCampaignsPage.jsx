@@ -17,10 +17,12 @@ export function MarketingCampaignsPage() {
   const [influencerCampaigns, setInfluencerCampaigns] = useState([]);
   const [commentReplyCampaigns, setCommentReplyCampaigns] = useState([]);
   const [marketConnectionsCampaigns, setMarketConnectionsCampaigns] = useState([]);
-  
+  const [marketEmailCampaigns, setMarketEmailCampaigns] = useState([]);
+  const [marketConnectionsSubTab, setMarketConnectionsSubTab] = useState('linkedin'); // 'linkedin' | 'email'
+
   // Modal states
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalType, setModalType] = useState('keyword'); // 'keyword', 'influencer', 'commentreply', 'marketconnections'
+  const [modalType, setModalType] = useState('keyword'); // 'keyword', 'influencer', 'commentreply', 'marketconnections', 'marketemail'
   const [editingCampaign, setEditingCampaign] = useState(null);
   
   // Find Influencers Modal
@@ -68,6 +70,15 @@ export function MarketingCampaignsPage() {
     maxMessages: ''
   });
 
+  // Market Email Campaign Form
+  const [marketEmailForm, setMarketEmailForm] = useState({
+    name: '',
+    subject: '',
+    messageTemplate: '',
+    dailyLimit: 50,
+    maxMessages: ''
+  });
+
   // Deal messaging tab
   const [dealStage, setDealStage] = useState('all');
   const [dealPeople, setDealPeople] = useState([]);
@@ -85,7 +96,8 @@ export function MarketingCampaignsPage() {
       loadKeywordCampaigns(),
       loadInfluencerCampaigns(),
       loadCommentReplyCampaigns(),
-      loadMarketConnectionsCampaigns()
+      loadMarketConnectionsCampaigns(),
+      loadMarketEmailCampaigns()
     ]);
     setLoading(false);
   };
@@ -108,6 +120,11 @@ export function MarketingCampaignsPage() {
   const loadMarketConnectionsCampaigns = async () => {
     const result = await campaignsService.getMarketConnectionsCampaigns(agentId);
     if (result.success) setMarketConnectionsCampaigns(result.campaigns);
+  };
+
+  const loadMarketEmailCampaigns = async () => {
+    const result = await campaignsService.getMarketEmailCampaigns(agentId);
+    if (result.success) setMarketEmailCampaigns(result.campaigns);
   };
 
   useEffect(() => {
@@ -563,6 +580,143 @@ export function MarketingCampaignsPage() {
   };
 
   // =====================================================
+  // MARKET EMAIL CAMPAIGN HANDLERS (Message to People with Emails)
+  // =====================================================
+
+  const handleMarketEmailSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!marketEmailForm.name) {
+      showToast('Campaign name is required', 'error');
+      return;
+    }
+    if (!marketEmailForm.subject) {
+      showToast('Email subject is required', 'error');
+      return;
+    }
+    if (!marketEmailForm.messageTemplate) {
+      showToast('Message template is required', 'error');
+      return;
+    }
+
+    const data = {
+      name: marketEmailForm.name,
+      agentId,
+      subject: marketEmailForm.subject,
+      messageTemplate: marketEmailForm.messageTemplate,
+      dailyLimit: marketEmailForm.dailyLimit,
+      maxMessages: marketEmailForm.maxMessages ? parseInt(marketEmailForm.maxMessages) : null
+    };
+
+    const result = await campaignsService.createMarketEmailCampaign(data);
+    if (result.success) {
+      showToast('Market email campaign created successfully', 'success');
+      setIsModalOpen(false);
+      resetMarketEmailForm();
+      await loadMarketEmailCampaigns();
+    } else {
+      showToast(result.error || 'Failed to create campaign', 'error');
+    }
+  };
+
+  const handleToggleMarketEmail = async (id, status) => {
+    const newStatus = status === 'active' ? 'paused' : 'active';
+    const result = await campaignsService.updateMarketEmailCampaign(id, { status: newStatus });
+    if (result.success) {
+      showToast(`Campaign ${newStatus === 'active' ? 'resumed' : 'paused'}`, 'success');
+      await loadMarketEmailCampaigns();
+    }
+  };
+
+  const handleCompleteMarketEmail = async (id) => {
+    if (!confirm('Mark this campaign as completed? This action cannot be undone.')) return;
+    const result = await campaignsService.updateMarketEmailCampaign(id, { status: 'completed' });
+    if (result.success) {
+      showToast('Campaign completed', 'success');
+      await loadMarketEmailCampaigns();
+    }
+  };
+
+  const handleRenameMarketEmail = async (campaign) => {
+    const newName = prompt('Enter new campaign name:', campaign.name);
+    if (newName && newName.trim() && newName.trim() !== campaign.name) {
+      const result = await campaignsService.updateMarketEmailCampaign(campaign._id, { name: newName.trim() });
+      if (result.success) {
+        showToast('Campaign renamed', 'success');
+        await loadMarketEmailCampaigns();
+      }
+    }
+  };
+
+  const handleDeleteMarketEmail = async (id) => {
+    if (!confirm('Delete this campaign? All data will be lost.')) return;
+    const result = await campaignsService.deleteMarketEmailCampaign(id);
+    if (result.success) {
+      showToast('Campaign deleted', 'success');
+      await loadMarketEmailCampaigns();
+    }
+  };
+
+  const handleEditMarketEmail = (campaign) => {
+    setEditingCampaign(campaign);
+    setMarketEmailForm({
+      name: campaign.name || '',
+      subject: campaign.subject || '',
+      messageTemplate: campaign.messageTemplate || '',
+      dailyLimit: campaign.dailyLimit || 50,
+      maxMessages: campaign.maxMessages ? String(campaign.maxMessages) : ''
+    });
+    setModalType('marketemail');
+    setIsModalOpen(true);
+  };
+
+  const handleUpdateMarketEmail = async (e) => {
+    e.preventDefault();
+
+    if (!marketEmailForm.name) {
+      showToast('Campaign name is required', 'error');
+      return;
+    }
+    if (!marketEmailForm.subject) {
+      showToast('Email subject is required', 'error');
+      return;
+    }
+    if (!marketEmailForm.messageTemplate) {
+      showToast('Message template is required', 'error');
+      return;
+    }
+
+    const data = {
+      name: marketEmailForm.name,
+      subject: marketEmailForm.subject,
+      messageTemplate: marketEmailForm.messageTemplate,
+      dailyLimit: marketEmailForm.dailyLimit,
+      maxMessages: marketEmailForm.maxMessages ? parseInt(marketEmailForm.maxMessages) : null
+    };
+
+    const result = await campaignsService.updateMarketEmailCampaign(editingCampaign._id, data);
+    if (result.success) {
+      showToast('Campaign updated successfully', 'success');
+      setIsModalOpen(false);
+      resetMarketEmailForm();
+      await loadMarketEmailCampaigns();
+    } else {
+      showToast(result.error || 'Failed to update campaign', 'error');
+    }
+  };
+
+  const resetMarketEmailForm = () => {
+    setMarketEmailForm({
+      name: '',
+      subject: '',
+      messageTemplate: '',
+      dailyLimit: 50,
+      maxMessages: ''
+    });
+    setEditingCampaign(null);
+  };
+
+  // =====================================================
   // FIND INFLUENCERS
   // =====================================================
   
@@ -881,6 +1035,38 @@ const handleSearchInfluencers = async () => {
   };
 
  const renderMarketConnectionsCampaigns = () => {
+  return (
+    <div className="space-y-4">
+      {/* Sub-tab strip */}
+      <div className="flex gap-2">
+        <button
+          onClick={() => setMarketConnectionsSubTab('linkedin')}
+          className={`px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
+            marketConnectionsSubTab === 'linkedin'
+              ? 'bg-primary-50 border-primary-300 text-primary-700'
+              : 'bg-white border-gray-200 text-gray-500 hover:text-gray-700'
+          }`}
+        >
+          🔗 LinkedIn Connections
+        </button>
+        <button
+          onClick={() => setMarketConnectionsSubTab('email')}
+          className={`px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
+            marketConnectionsSubTab === 'email'
+              ? 'bg-primary-50 border-primary-300 text-primary-700'
+              : 'bg-white border-gray-200 text-gray-500 hover:text-gray-700'
+          }`}
+        >
+          📧 Email (People with Emails)
+        </button>
+      </div>
+
+      {marketConnectionsSubTab === 'linkedin' ? renderMarketConnectionsList() : renderMarketEmailList()}
+    </div>
+  );
+};
+
+  const renderMarketConnectionsList = () => {
   if (marketConnectionsCampaigns.length === 0) {
     return (
       <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
@@ -991,6 +1177,118 @@ const handleSearchInfluencers = async () => {
             </button>
             <button
               onClick={() => handleDeleteMarketConnections(campaign._id)}
+              className="px-3 py-1 text-sm border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors"
+            >
+              🗑️ Delete
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+  const renderMarketEmailList = () => {
+  if (marketEmailCampaigns.length === 0) {
+    return (
+      <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
+        <div className="text-4xl mb-3">📧</div>
+        <p className="text-gray-500">No email campaigns yet</p>
+        <button
+          onClick={() => { setModalType('marketemail'); setEditingCampaign(null); setIsModalOpen(true); }}
+          className="mt-3 btn-primary text-sm"
+        >
+          + Create Campaign
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {marketEmailCampaigns.map((campaign) => (
+        <div key={campaign._id} className="bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md transition-shadow">
+          <div className="flex items-start justify-between">
+            <div>
+              <h3 className="font-semibold text-gray-900">{campaign.name}</h3>
+              <span className={`inline-block mt-1 px-2 py-0.5 text-xs rounded-full ${getStatusClass(campaign.status)}`}>
+                {campaign.status.charAt(0).toUpperCase() + campaign.status.slice(1)}
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-2">
+            <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">📧 Everyone with an email (across clients)</span>
+          </div>
+
+          {/* ✅ Show Subject */}
+          <div className="mt-2">
+            <span className="text-xs text-gray-500">Subject:</span>
+            <div className="mt-1 text-sm text-gray-700 font-medium">{campaign.subject || 'Quick note'}</div>
+          </div>
+
+          {/* ✅ Show Message Template */}
+          {campaign.messageTemplate && (
+            <div className="mt-2">
+              <span className="text-xs text-gray-500">Message Template:</span>
+              <div className="mt-1 p-2 bg-gray-50 rounded text-sm text-gray-600 border border-gray-200">
+                {campaign.messageTemplate.length > 100
+                  ? campaign.messageTemplate.substring(0, 100) + '...'
+                  : campaign.messageTemplate}
+              </div>
+            </div>
+          )}
+
+          <div className="mt-3 grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
+            <div>
+              <span className="text-gray-500">Daily Limit:</span>
+              <span className="ml-1 text-gray-700">{campaign.dailyLimit || 50}</span>
+            </div>
+            <div>
+              <span className="text-gray-500">Today:</span>
+              <span className="ml-1 text-gray-700">{campaign.dailyProcessed || 0}</span>
+            </div>
+            <div>
+              <span className="text-gray-500">Found:</span>
+              <span className="ml-1 text-gray-700">{campaign.stats?.recipientsFound || 0}</span>
+            </div>
+            <div>
+              <span className="text-gray-500">Emails Sent:</span>
+              <span className="ml-1 text-gray-700">{campaign.stats?.messagesSent || 0}</span>
+            </div>
+          </div>
+
+          <div className="mt-3 flex gap-2 justify-end flex-wrap">
+            {campaign.status !== 'completed' && (
+              <>
+                <button
+                  onClick={() => handleToggleMarketEmail(campaign._id, campaign.status)}
+                  className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                  {campaign.status === 'active' ? '⏸️ Pause' : '▶️ Resume'}
+                </button>
+                <button
+                  onClick={() => handleEditMarketEmail(campaign)}
+                  className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                  ✏️ Edit
+                </button>
+                <button
+                  onClick={() => handleCompleteMarketEmail(campaign._id)}
+                  className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                  🏁 Complete
+                </button>
+              </>
+            )}
+            <button
+              onClick={() => handleRenameMarketEmail(campaign)}
+              className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+            >
+              ✏️ Rename
+            </button>
+            <button
+              onClick={() => handleDeleteMarketEmail(campaign._id)}
               className="px-3 py-1 text-sm border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors"
             >
               🗑️ Delete
@@ -1171,12 +1469,12 @@ const handleSearchInfluencers = async () => {
           <h2 className="text-xl font-semibold text-gray-800">📢 Marketing Engagement Campaigns</h2>
         </div>
         <button
-          onClick={() => { 
+          onClick={() => {
             const tabMap = {
               'keyword': 'keyword',
               'influencer': 'influencer',
               'commentreply': 'commentreply',
-              'marketconnections': 'marketconnections'
+              'marketconnections': marketConnectionsSubTab === 'email' ? 'marketemail' : 'marketconnections'
             };
             setModalType(tabMap[activeTab] || 'keyword');
             setEditingCampaign(null);
@@ -1581,6 +1879,111 @@ const handleSearchInfluencers = async () => {
           <div className="flex gap-3 pt-4 border-t border-gray-200">
             <button type="submit" className="flex-1 btn-primary">{editingCampaign ? 'Update Campaign' : 'Create Campaign'}</button>
             <button type="button" onClick={() => { setIsModalOpen(false); resetMarketConnectionsForm(); }} className="btn-secondary">Cancel</button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* ===================================================== */}
+      {/* MARKET EMAIL CAMPAIGN MODAL */}
+      {/* ===================================================== */}
+      <Modal
+        isOpen={isModalOpen && modalType === 'marketemail'}
+        onClose={() => { setIsModalOpen(false); resetMarketEmailForm(); }}
+        title={editingCampaign ? 'Edit Email Campaign' : 'Create Email Campaign (Message to People with Emails)'}
+        maxWidth="lg"
+      >
+        <form onSubmit={editingCampaign ? handleUpdateMarketEmail : handleMarketEmailSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Campaign Name *
+            </label>
+            <input
+              type="text"
+              value={marketEmailForm.name}
+              onChange={(e) => setMarketEmailForm({ ...marketEmailForm, name: e.target.value })}
+              className="input"
+              placeholder="e.g., Product Launch Email Outreach"
+              required
+            />
+            <p className="text-xs text-gray-500 mt-1">Only the name can be modified after the campaign is completed</p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Email Subject *
+            </label>
+            <input
+              type="text"
+              value={marketEmailForm.subject}
+              onChange={(e) => setMarketEmailForm({ ...marketEmailForm, subject: e.target.value })}
+              className="input"
+              placeholder="e.g., Quick question about {company}"
+              required
+            />
+            <p className="text-xs text-gray-500 mt-1">The subject line recipients will see</p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Message Template *
+            </label>
+            <textarea
+              value={marketEmailForm.messageTemplate}
+              onChange={(e) => setMarketEmailForm({ ...marketEmailForm, messageTemplate: e.target.value })}
+              rows={4}
+              className="input resize-y"
+              placeholder="Hi {name}, I noticed you're a {title} at {company}. I'd love to discuss..."
+            />
+            <p className="text-xs text-gray-500 mt-1">Use {'{name}'}, {'{title}'}, {'{company}'} as placeholders. The agent's email signature is appended automatically.</p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Emails Per Day
+              </label>
+              <input
+                type="number"
+                value={marketEmailForm.dailyLimit}
+                onChange={(e) => setMarketEmailForm({ ...marketEmailForm, dailyLimit: parseInt(e.target.value) || 50 })}
+                min="1"
+                max="500"
+                className="input"
+              />
+              <p className="text-xs text-gray-500 mt-1">Max emails to send per day</p>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Max Total Emails
+              </label>
+              <input
+                type="number"
+                value={marketEmailForm.maxMessages}
+                onChange={(e) => setMarketEmailForm({ ...marketEmailForm, maxMessages: e.target.value })}
+                min="1"
+                max="10000"
+                className="input"
+                placeholder="Unlimited"
+              />
+              <p className="text-xs text-gray-500 mt-1">Leave empty for unlimited</p>
+            </div>
+          </div>
+
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <p className="text-sm font-medium text-blue-800">📌 How it works:</p>
+            <ul className="mt-2 text-sm text-blue-700 list-disc list-inside space-y-1">
+              <li>Sends to everyone with an email address across all clients (not just your own)</li>
+              <li>Only sends to people who haven't received an email in this campaign before</li>
+              <li>Emails are sent via Resend with the agent's email signature appended</li>
+              <li>Addresses that fail email verification are skipped automatically</li>
+              <li>Processes regularly with up to your daily limit</li>
+              <li>Once completed, the campaign can only have its name modified</li>
+            </ul>
+          </div>
+
+          <div className="flex gap-3 pt-4 border-t border-gray-200">
+            <button type="submit" className="flex-1 btn-primary">{editingCampaign ? 'Update Campaign' : 'Create Campaign'}</button>
+            <button type="button" onClick={() => { setIsModalOpen(false); resetMarketEmailForm(); }} className="btn-secondary">Cancel</button>
           </div>
         </form>
       </Modal>
