@@ -920,7 +920,7 @@ const handleSearchInfluencers = async () => {
         <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
           <div className="text-4xl mb-3">🔍</div>
           <p className="text-gray-500">No keyword campaigns yet</p>
-          <button
+          <button type="button"
             onClick={() => { setModalType('keyword'); setEditingCampaign(null); setIsModalOpen(true); }}
             className="mt-3 btn-primary text-sm"
           >
@@ -933,14 +933,14 @@ const handleSearchInfluencers = async () => {
     return (
       <div className="space-y-4">
         {keywordCampaigns.map((campaign) => renderCampaignCard(campaign, 'keyword', [
-          <button
+          <button type="button"
             key="toggle"
             onClick={() => handleToggleKeyword(campaign._id, campaign.status)}
             className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
           >
             {campaign.status === 'active' ? '⏸️ Pause' : '▶️ Resume'}
           </button>,
-          <button
+          <button type="button"
             key="delete"
             onClick={() => handleDeleteKeyword(campaign._id)}
             className="px-3 py-1 text-sm border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors"
@@ -958,7 +958,7 @@ const handleSearchInfluencers = async () => {
         <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
           <div className="text-4xl mb-3">👥</div>
           <p className="text-gray-500">No influencer campaigns yet</p>
-          <button
+          <button type="button"
             onClick={() => { setModalType('influencer'); setEditingCampaign(null); setIsModalOpen(true); }}
             className="mt-3 btn-primary text-sm"
           >
@@ -971,21 +971,21 @@ const handleSearchInfluencers = async () => {
     return (
       <div className="space-y-4">
         {influencerCampaigns.map((campaign) => renderCampaignCard(campaign, 'influencer', [
-          <button
+          <button type="button"
             key="toggle"
             onClick={() => handleToggleInfluencer(campaign._id, campaign.status)}
             className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
           >
             {campaign.status === 'active' ? '⏸️ Pause' : '▶️ Resume'}
           </button>,
-          <button
+          <button type="button"
             key="edit"
             onClick={() => handleEditInfluencer(campaign)}
             className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
           >
             ✏️ Edit
           </button>,
-          <button
+          <button type="button"
             key="delete"
             onClick={() => handleDeleteInfluencer(campaign._id)}
             className="px-3 py-1 text-sm border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors"
@@ -1003,7 +1003,7 @@ const handleSearchInfluencers = async () => {
         <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
           <div className="text-4xl mb-3">💬</div>
           <p className="text-gray-500">No comment reply campaigns yet</p>
-          <button
+          <button type="button"
             onClick={() => { setModalType('commentreply'); setIsModalOpen(true); }}
             className="mt-3 btn-primary text-sm"
           >
@@ -1016,14 +1016,14 @@ const handleSearchInfluencers = async () => {
     return (
       <div className="space-y-4">
         {commentReplyCampaigns.map((campaign) => renderCampaignCard(campaign, 'commentreply', [
-          <button
+          <button type="button"
             key="toggle"
             onClick={() => handleToggleCommentReply(campaign._id, campaign.status)}
             className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
           >
             {campaign.status === 'active' ? '⏸️ Pause' : '▶️ Resume'}
           </button>,
-          <button
+          <button type="button"
             key="delete"
             onClick={() => handleDeleteCommentReply(campaign._id)}
             className="px-3 py-1 text-sm border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors"
@@ -1040,7 +1040,7 @@ const handleSearchInfluencers = async () => {
     <div className="space-y-4">
       {/* Sub-tab strip */}
       <div className="flex gap-2">
-        <button
+        <button type="button"
           onClick={() => setMarketConnectionsSubTab('linkedin')}
           className={`px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
             marketConnectionsSubTab === 'linkedin'
@@ -1050,7 +1050,7 @@ const handleSearchInfluencers = async () => {
         >
           🔗 LinkedIn Connections
         </button>
-        <button
+        <button type="button"
           onClick={() => setMarketConnectionsSubTab('email')}
           className={`px-4 py-2 text-sm font-medium rounded-lg border transition-colors ${
             marketConnectionsSubTab === 'email'
@@ -1073,7 +1073,7 @@ const handleSearchInfluencers = async () => {
       <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
         <div className="text-4xl mb-3">🔗</div>
         <p className="text-gray-500">No message to connections campaigns yet</p>
-        <button
+        <button type="button"
           onClick={() => { setModalType('marketconnections'); setEditingCampaign(null); setIsModalOpen(true); }}
           className="mt-3 btn-primary text-sm"
         >
@@ -1150,19 +1150,19 @@ const handleSearchInfluencers = async () => {
           <div className="mt-3 flex gap-2 justify-end flex-wrap">
             {campaign.status !== 'completed' && (
               <>
-                <button
+                <button type="button"
                   onClick={() => handleToggleMarketConnections(campaign._id, campaign.status)}
                   className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   {campaign.status === 'active' ? '⏸️ Pause' : '▶️ Resume'}
                 </button>
-                <button
+                <button type="button"
                   onClick={() => handleEditMarketConnections(campaign)}
                   className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   ✏️ Edit
                 </button>
-                <button
+                <button type="button"
                   onClick={() => handleCompleteMarketConnections(campaign._id)}
                   className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
@@ -1170,13 +1170,13 @@ const handleSearchInfluencers = async () => {
                 </button>
               </>
             )}
-            <button
+            <button type="button"
               onClick={() => handleRenameMarketConnections(campaign)}
               className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
             >
               ✏️ Rename
             </button>
-            <button
+            <button type="button"
               onClick={() => handleDeleteMarketConnections(campaign._id)}
               className="px-3 py-1 text-sm border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors"
             >
@@ -1195,7 +1195,7 @@ const handleSearchInfluencers = async () => {
       <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
         <div className="text-4xl mb-3">📧</div>
         <p className="text-gray-500">No email campaigns yet</p>
-        <button
+        <button type="button"
           onClick={() => { setModalType('marketemail'); setEditingCampaign(null); setIsModalOpen(true); }}
           className="mt-3 btn-primary text-sm"
         >
@@ -1262,19 +1262,19 @@ const handleSearchInfluencers = async () => {
           <div className="mt-3 flex gap-2 justify-end flex-wrap">
             {campaign.status !== 'completed' && (
               <>
-                <button
+                <button type="button"
                   onClick={() => handleToggleMarketEmail(campaign._id, campaign.status)}
                   className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   {campaign.status === 'active' ? '⏸️ Pause' : '▶️ Resume'}
                 </button>
-                <button
+                <button type="button"
                   onClick={() => handleEditMarketEmail(campaign)}
                   className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   ✏️ Edit
                 </button>
-                <button
+                <button type="button"
                   onClick={() => handleCompleteMarketEmail(campaign._id)}
                   className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
@@ -1282,13 +1282,13 @@ const handleSearchInfluencers = async () => {
                 </button>
               </>
             )}
-            <button
+            <button type="button"
               onClick={() => handleRenameMarketEmail(campaign)}
               className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
             >
               ✏️ Rename
             </button>
-            <button
+            <button type="button"
               onClick={() => handleDeleteMarketEmail(campaign._id)}
               className="px-3 py-1 text-sm border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors"
             >
@@ -1461,6 +1461,7 @@ const handleSearchInfluencers = async () => {
       {/* Header row — create button only (no back button inside the agent form) */}
       <div className="flex items-center justify-end">
         <button
+          type="button"
           onClick={() => {
             const tabMap = {
               'keyword': 'keyword',
@@ -1488,7 +1489,7 @@ const handleSearchInfluencers = async () => {
             { id: 'marketconnections', label: '🔗 Message to Connections' },
             { id: 'dealmessage', label: '📩 Message to Deal Contacts' }
           ].map((tab) => (
-            <button
+            <button type="button"
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2 text-sm font-medium transition-colors ${

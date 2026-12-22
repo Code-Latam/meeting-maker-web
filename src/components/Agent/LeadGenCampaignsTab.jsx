@@ -628,7 +628,7 @@ export function LeadGenCampaignsTab({ agentId }) {
           <p className="text-gray-500 text-sm mb-4">
             AI campaigns run autonomously with a daily lead target. One per channel (LinkedIn + Email).
           </p>
-          <button
+          <button type="button"
             onClick={() => {
               setAiFormData({ name: 'AI Campaign', dailyLimit: 10, channel: 'linkedin', targetLocations: [] });
               setIsAiModalOpen(true);
@@ -703,13 +703,13 @@ export function LeadGenCampaignsTab({ agentId }) {
 
               {/* Actions — no delete, by design */}
               <div className="mt-4 flex gap-2 justify-end">
-                <button
+                <button type="button"
                   onClick={() => handleAiEditOpen(aiCampaign)}
                   className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   ✏️ Edit
                 </button>
-                <button
+                <button type="button"
                   onClick={() => handleAiToggle(aiCampaign)}
                   className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
@@ -737,7 +737,7 @@ export function LeadGenCampaignsTab({ agentId }) {
         <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
           <div className="text-4xl mb-3">🔍</div>
           <p className="text-gray-500">No search campaigns yet</p>
-          <button
+          <button type="button"
             onClick={() => { setModalType('search'); setIsModalOpen(true); }}
             className="mt-3 btn-primary text-sm"
           >
@@ -885,19 +885,19 @@ export function LeadGenCampaignsTab({ agentId }) {
               </div>
 
               <div className="mt-3 flex gap-2 justify-end">
-                <button
+                <button type="button"
                   onClick={() => handleSearchEdit(campaign)}
                   className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   ✏️ Edit
                 </button>
-                <button
+                <button type="button"
                   onClick={() => handleToggle(campaign._id, campaign.status)}
                   className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   {campaign.status === 'active' ? '⏸️ Pause' : campaign.status === 'paused' ? '▶️ Resume' : campaign.status === 'completed' ? '🔄 Re-run' : '✅ Activate'}
                 </button>
-                <button
+                <button type="button"
                   onClick={() => handleDelete(campaign._id)}
                   className="px-3 py-1 text-sm border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors"
                 >
@@ -921,7 +921,7 @@ export function LeadGenCampaignsTab({ agentId }) {
         <div className="text-center py-12 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
           <div className="text-4xl mb-3">📝</div>
           <p className="text-gray-500">No post campaigns yet</p>
-          <button
+          <button type="button"
             onClick={() => { setModalType('post'); setIsModalOpen(true); }}
             className="mt-3 btn-primary text-sm"
           >
@@ -972,13 +972,13 @@ export function LeadGenCampaignsTab({ agentId }) {
             </div>
 
             <div className="mt-3 flex gap-2 justify-end">
-              <button
+              <button type="button"
                 onClick={() => handlePostToggle(campaign._id, campaign.status)}
                 className="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 {campaign.status === 'active' ? '⏸️ Pause' : campaign.status === 'paused' ? '▶️ Resume' : '✅ Activate'}
               </button>
-              <button
+              <button type="button"
                 onClick={() => handlePostDelete(campaign._id)}
                 className="px-3 py-1 text-sm border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors"
               >
@@ -1020,6 +1020,7 @@ export function LeadGenCampaignsTab({ agentId }) {
       <div className="flex items-center justify-end">
         {showHeaderButton && (
           <button
+            type="button"
             onClick={() => {
               if (activeTab === 'ai') {
                 openAiCreateModal();
@@ -1042,7 +1043,7 @@ export function LeadGenCampaignsTab({ agentId }) {
       {/* Tabs */}
       <div className="border-b border-gray-200">
         <div className="flex gap-0">
-          <button
+          <button type="button"
             onClick={() => setActiveTab('ai')}
             className={`px-4 py-2 text-sm font-medium transition-colors ${
               activeTab === 'ai'
@@ -1052,7 +1053,7 @@ export function LeadGenCampaignsTab({ agentId }) {
           >
             🤖 AI Campaign
           </button>
-          <button
+          <button type="button"
             onClick={() => setActiveTab('search')}
             className={`px-4 py-2 text-sm font-medium transition-colors ${
               activeTab === 'search'
@@ -1062,7 +1063,7 @@ export function LeadGenCampaignsTab({ agentId }) {
           >
             🔍 Search Campaigns
           </button>
-          <button
+          <button type="button"
             onClick={() => setActiveTab('post')}
             className={`px-4 py-2 text-sm font-medium transition-colors ${
               activeTab === 'post'
