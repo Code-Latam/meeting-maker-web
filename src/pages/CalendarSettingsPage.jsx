@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, RefreshCw, Copy, Trash2, ExternalLink, Check } from 'lucide-react';
+import { Calendar, RefreshCw, Copy, Trash2, ExternalLink, Check, AlertTriangle } from 'lucide-react';
 import { calendarService } from '../services/calendar';
 import { useUIStore } from '../store';
 
@@ -171,11 +171,25 @@ export function CalendarSettingsPage() {
           <h3 className="font-semibold text-gray-800 mb-3">Connected accounts</h3>
           <div className="space-y-4">
             {connections.map((conn) => (
-              <div key={conn._id} className="border border-gray-200 rounded-lg p-4">
+              <div key={conn._id} className={`border rounded-lg p-4 ${conn.status && conn.status !== 'active' ? 'border-red-300 bg-red-50' : 'border-gray-200'}`}>
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <p className="font-medium text-gray-800 capitalize">{conn.provider}</p>
+                    <p className="font-medium text-gray-800 capitalize flex items-center gap-2">
+                      {conn.provider}
+                      {conn.status && conn.status !== 'active' && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                          <AlertTriangle size={12} />
+                          Reconnect required
+                        </span>
+                      )}
+                    </p>
                     <p className="text-sm text-gray-500">{conn.email}</p>
+                    {conn.status && conn.status !== 'active' && (
+                      <p className="text-xs text-red-600 mt-1">
+                        This connection's access was revoked (for example, after a password change).
+                        Please disconnect it and connect again to restore bookings.
+                      </p>
+                    )}
                   </div>
                   <div className="flex items-center gap-2">
                     <button
