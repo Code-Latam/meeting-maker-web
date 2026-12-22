@@ -5,9 +5,8 @@ import { useUIStore } from '../store';
 import { LoadingSpinner } from '../components/Common/LoadingSpinner';
 import { Modal } from '../components/Common/Modal';
 
-export function AgentCampaignsPage({ agentId: agentIdProp }) {
-  const params = useParams();
-  const agentId = agentIdProp || params.agentId;
+export function AgentCampaignsPage() {
+  const { agentId } = useParams();
   const navigate = useNavigate();
   const { showToast } = useUIStore();
 
@@ -108,10 +107,6 @@ export function AgentCampaignsPage({ agentId: agentIdProp }) {
   };
 
   useEffect(() => {
-    if (!agentId) {
-      setLoading(false);
-      return;
-    }
     const loadAll = async () => {
       setLoading(true);
       await Promise.all([
@@ -1020,8 +1015,7 @@ export function AgentCampaignsPage({ agentId: agentIdProp }) {
 
   return (
     <div className="space-y-4">
-      {/* Header — hidden when embedded (inside the agent form) */}
-      {!agentIdProp && (
+      {/* Header */}
       <div className="flex items-center justify-between">
         <div>
           <button
@@ -1053,7 +1047,6 @@ export function AgentCampaignsPage({ agentId: agentIdProp }) {
           </button>
         )}
       </div>
-      )}
 
       {/* Tabs */}
       <div className="border-b border-gray-200">

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuthStore } from '../../store';
-import { AgentCampaignsPage } from '../../pages/AgentCampaignsPage';
-import { MarketingCampaignsPage } from '../../pages/MarketingCampaignsPage';
+import { LeadGenCampaignsTab } from './LeadGenCampaignsTab';
+import { MarketingCampaignsTab } from './MarketingCampaignsTab';
 
 // Roles that never get campaigns (same rule as AgentCard / ManageCampaignsPage).
 const CAMPAIGN_EXCLUDED_ROLES = ['SEO Manager', 'Custom Service Representative'];
@@ -29,8 +29,8 @@ export function AgentCampaignsPanel({ agent, agentId }) {
   }
 
   return agent?.role === 'Marketing Manager' ? (
-    <MarketingCampaignsPage agentId={agentId} />
+    <MarketingCampaignsTab agentId={agentId} />
   ) : (
-    <AgentCampaignsPage agentId={agentId} />
+    <LeadGenCampaignsTab agentId={agentId} />
   );
 }

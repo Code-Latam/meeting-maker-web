@@ -6,9 +6,8 @@ import { useUIStore } from '../store';
 import { LoadingSpinner } from '../components/Common/LoadingSpinner';
 import { Modal } from '../components/Common/Modal';
 
-export function MarketingCampaignsPage({ agentId: agentIdProp }) {
-  const params = useParams();
-  const agentId = agentIdProp || params.agentId;
+export function MarketingCampaignsPage() {
+  const { agentId } = useParams();
   const navigate = useNavigate();
   const { showToast } = useUIStore();
   
@@ -129,10 +128,6 @@ export function MarketingCampaignsPage({ agentId: agentIdProp }) {
   };
 
   useEffect(() => {
-    if (!agentId) {
-      setLoading(false);
-      return;
-    }
     loadAllCampaigns();
   }, [agentId]);
 
@@ -1462,8 +1457,7 @@ const handleSearchInfluencers = async () => {
 
   return (
     <div className="space-y-4">
-      {/* Header — hidden when embedded (inside the agent form) */}
-      {!agentIdProp && (
+      {/* Header */}
       <div className="flex items-center justify-between">
         <div>
           <button
@@ -1491,7 +1485,6 @@ const handleSearchInfluencers = async () => {
           + New Campaign
         </button>
       </div>
-      )}
 
       {/* Tabs */}
       <div className="border-b border-gray-200 overflow-x-auto">
