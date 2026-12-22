@@ -1520,7 +1520,7 @@ const handleSearchInfluencers = async () => {
         title="Create Keyword Search Campaign"
         maxWidth="lg"
       >
-        <form onSubmit={handleKeywordSubmit} className="space-y-4">
+        <form noValidate onSubmit={handleKeywordSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Campaign Name *
@@ -1619,7 +1619,7 @@ const handleSearchInfluencers = async () => {
         title={editingCampaign ? 'Edit Influencer Following Campaign' : 'Create Influencer Following Campaign'}
         maxWidth="lg"
       >
-        <form onSubmit={editingCampaign ? handleUpdateInfluencer : handleInfluencerSubmit} className="space-y-4">
+        <form noValidate onSubmit={editingCampaign ? handleUpdateInfluencer : handleInfluencerSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Campaign Name *
@@ -1697,7 +1697,7 @@ const handleSearchInfluencers = async () => {
         title="Create Comment Reply Campaign"
         maxWidth="lg"
       >
-        <form onSubmit={handleCommentReplySubmit} className="space-y-4">
+        <form noValidate onSubmit={handleCommentReplySubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Campaign Name *
@@ -1782,7 +1782,7 @@ const handleSearchInfluencers = async () => {
         title={editingCampaign ? 'Edit Message to Connections Campaign' : 'Create Message to First Connections Campaign'}
         maxWidth="lg"
       >
-        <form onSubmit={editingCampaign ? handleUpdateMarketConnections : handleMarketConnectionsSubmit} className="space-y-4">
+        <form noValidate onSubmit={editingCampaign ? handleUpdateMarketConnections : handleMarketConnectionsSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Campaign Name *
@@ -1885,7 +1885,7 @@ const handleSearchInfluencers = async () => {
         title={editingCampaign ? 'Edit Email Campaign' : 'Create Email Campaign (Message to People with Emails)'}
         maxWidth="lg"
       >
-        <form onSubmit={editingCampaign ? handleUpdateMarketEmail : handleMarketEmailSubmit} className="space-y-4">
+        <form noValidate onSubmit={editingCampaign ? handleUpdateMarketEmail : handleMarketEmailSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Campaign Name *

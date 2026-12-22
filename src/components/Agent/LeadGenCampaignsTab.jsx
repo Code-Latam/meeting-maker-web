@@ -1090,7 +1090,9 @@ export function LeadGenCampaignsTab({ agentId }) {
         title="Create AI Campaign"
         maxWidth="md"
       >
-        <form onSubmit={handleAiCreate} className="space-y-4">
+        {/* noValidate: the agent edit form wraps this component, and a stray
+            implicit submission would bubble up and save/close the agent */}
+        <form onSubmit={handleAiCreate} noValidate className="space-y-4">
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 text-sm text-blue-800">
             🤖 An AI campaign runs autonomously. It generates leads on its own using the
             agent's configuration. One per channel per agent (LinkedIn + Email), and it cannot be deleted.
@@ -1198,7 +1200,7 @@ export function LeadGenCampaignsTab({ agentId }) {
         title="Edit AI Campaign"
         maxWidth="md"
       >
-        <form onSubmit={handleAiEditSubmit} className="space-y-4">
+        <form onSubmit={handleAiEditSubmit} noValidate className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Campaign Name *
@@ -1301,7 +1303,7 @@ export function LeadGenCampaignsTab({ agentId }) {
         title={editingCampaign ? 'Edit Search Campaign' : 'Create Search Campaign'}
         maxWidth="lg"
       >
-        <form onSubmit={handleSearchSubmit} className="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
+        <form onSubmit={handleSearchSubmit} noValidate className="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Campaign Name *
@@ -1580,7 +1582,7 @@ export function LeadGenCampaignsTab({ agentId }) {
         title="Create Post Campaign"
         maxWidth="lg"
       >
-        <form onSubmit={handlePostSubmit} className="space-y-4">
+        <form onSubmit={handlePostSubmit} noValidate className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Campaign Name *
