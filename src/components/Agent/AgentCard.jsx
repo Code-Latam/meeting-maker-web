@@ -2,16 +2,13 @@
 
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuthStore } from '../../store';
 
 export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount = 0, emailCount = 0, articleCount = 0 }) {
   const navigate = useNavigate();
-  const { user, client } = useAuthStore();
-  
-  const isPremium = client?.plan === 'premium';
-  const isMarketingManager = agent.role === 'Marketing Manager';
+
   const isSEO = agent.role === 'SEO Manager';
   const isCSR = agent.role === 'Custom Service Representative';
+  const isMarketingManager = agent.role === 'Marketing Manager';
 
   const getStatusColor = (isActive) => {
     return isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500';
@@ -22,21 +19,11 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
     navigate(`/agents/${agent._id}/persons`);
   };
 
-  const handleViewCampaigns = (e) => {
-    e.stopPropagation();
-    if (isMarketingManager) {
-      navigate(`/agents/${agent._id}/marketing`);
-    } else {
-      navigate(`/agents/${agent._id}/campaigns`);
-    }
-  };
-
   const handleBlogSettings = (e) => {
     e.stopPropagation();
     navigate('/blog');
   };
 
-  const showCampaignsBtn = isPremium && !isSEO && agent.role !== 'Custom Service Representative';
   const showPersonsBtn = !isSEO;
   const showBlogBtn = isSEO;
 
@@ -113,15 +100,6 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
               title="Blog Settings"
             >
               📝
-            </button>
-          )}
-          {showCampaignsBtn && (
-            <button
-              onClick={handleViewCampaigns}
-              className="p-1.5 text-gray-400 hover:text-green-500 transition-colors rounded-lg hover:bg-green-50"
-              title="View campaigns"
-            >
-              📊
             </button>
           )}
           {showPersonsBtn && (
