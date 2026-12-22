@@ -3,6 +3,7 @@ import { useAgentStore } from '../../store/agentStore';
 import { useUIStore } from '../../store';
 import { api } from '../../services/api';
 import { templatesService } from '../../services/templates';
+import { AgentCampaignsPanel } from './AgentCampaignsPanel';
 
 // Roles that keep the original flat form (no LinkedIn/Email tabs).
 const EXCLUDED_ROLES = ['Custom Service Representative', 'SEO Manager'];
@@ -11,6 +12,7 @@ const TABS = [
   { id: 'general', label: 'General' },
   { id: 'linkedin', label: 'LinkedIn' },
   { id: 'email', label: 'Email' },
+  { id: 'campaigns', label: 'Campaigns' },
 ];
 
 export function AgentForm({ agent, onClose, onSuccess }) {
@@ -951,10 +953,14 @@ export function AgentForm({ agent, onClose, onSuccess }) {
               {renderChannelLimitCard('email', false)}
             </div>
           )}
+
+          {activeTab === 'campaigns' && (
+            <AgentCampaignsPanel agent={agent} agentId={agent?._id} />
+          )}
         </>
       )}
 
-      {renderFooter()}
+      {activeTab !== 'campaigns' && renderFooter()}
     </form>
   );
 }

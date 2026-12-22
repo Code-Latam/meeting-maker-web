@@ -66,6 +66,7 @@ export function AgentsTab() {
         onClose={handleCloseForm}
         title={editingAgent ? 'Edit Agent' : 'Create Agent'}
         closeOnOutsideClick={false}
+        maxWidthClass={editingAgent ? 'max-w-5xl' : 'max-w-2xl'}
       >
         <AgentForm
           agent={editingAgent}

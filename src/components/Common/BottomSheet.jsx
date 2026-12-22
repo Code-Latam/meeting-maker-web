@@ -2,13 +2,14 @@ import React, { useEffect, useRef } from 'react';
 import { useUIStore } from '../../store';
 import { X } from 'lucide-react';
 
-export function BottomSheet({ 
-  isOpen, 
-  onClose, 
-  title, 
+export function BottomSheet({
+  isOpen,
+  onClose,
+  title,
   children,
   closeOnOutsideClick = true,  // ✅ NEW: Allow disabling outside click
-  className = ''
+  className = '',
+  maxWidthClass = 'max-w-2xl'
 }) {
   const { isMobile } = useUIStore();
   const sheetRef = useRef(null);
@@ -47,7 +48,7 @@ export function BottomSheet({
           }
         }}
       >
-        <div className={`bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto ${className}`}>
+        <div className={`bg-white rounded-2xl shadow-2xl ${maxWidthClass} w-full max-h-[90vh] overflow-y-auto ${className}`}>
           {title && (
             <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-2xl">
               <h3 className="text-base font-semibold text-gray-900">{title}</h3>
