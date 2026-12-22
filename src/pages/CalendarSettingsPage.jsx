@@ -371,6 +371,22 @@ export function CalendarSettingsPage() {
           </p>
         </div>
 
+        <div className="mb-4">
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Backup booking link (optional)
+          </label>
+          <input
+            type="url"
+            value={scheduling?.backupBookingUrl || ''}
+            onChange={(e) => updateScheduling({ backupBookingUrl: e.target.value })}
+            className="input"
+            placeholder="https://calendly.com/you/30min"
+          />
+          <p className="text-xs text-gray-500 mt-1">
+            If your calendar connection breaks, prospects are automatically sent to this link instead of a dead page (e.g. a Calendly or Microsoft booking page).
+          </p>
+        </div>
+
         {bookingLink() ? (
           <div className="flex items-center gap-2">
             <a
