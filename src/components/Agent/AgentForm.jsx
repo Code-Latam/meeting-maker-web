@@ -955,7 +955,9 @@ export function AgentForm({ agent, onClose, onSuccess }) {
           )}
 
           {activeTab === 'campaigns' && (
-            <AgentCampaignsPanel agent={agent} agentId={agent?._id} />
+            <div className="min-h-[60vh]">
+              <AgentCampaignsPanel agent={agent} agentId={agent?._id} />
+            </div>
           )}
         </>
       )}
