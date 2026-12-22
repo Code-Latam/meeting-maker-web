@@ -120,6 +120,12 @@ export function AgentForm({ agent, onClose, onSuccess }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Never submit the agent form from the Campaigns tab — campaign actions
+    // are self-contained. Guards against implicit submissions bubbling up.
+    if (activeTab === 'campaigns') {
+      return;
+    }
+
     if (!formData.name.trim()) {
       showToast('Agent name is required', 'error');
       return;

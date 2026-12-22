@@ -1084,7 +1084,7 @@ export function LeadGenCampaignsTab({ agentId }) {
       {/* ===================================================== */}
       {/* AI CAMPAIGN — CREATE MODAL */}
       {/* ===================================================== */}
-      <Modal
+      <Modal usePortal
         isOpen={isAiModalOpen}
         onClose={() => { setIsAiModalOpen(false); resetAiForm(); }}
         title="Create AI Campaign"
@@ -1194,7 +1194,7 @@ export function LeadGenCampaignsTab({ agentId }) {
       {/* ===================================================== */}
       {/* AI CAMPAIGN — EDIT MODAL */}
       {/* ===================================================== */}
-      <Modal
+      <Modal usePortal
         isOpen={isAiEditModalOpen}
         onClose={() => { setIsAiEditModalOpen(false); setEditingAiCampaign(null); }}
         title="Edit AI Campaign"
@@ -1297,7 +1297,7 @@ export function LeadGenCampaignsTab({ agentId }) {
       {/* ===================================================== */}
       {/* SEARCH CAMPAIGN MODAL */}
       {/* ===================================================== */}
-      <Modal
+      <Modal usePortal
         isOpen={isModalOpen && modalType === 'search'}
         onClose={() => { setIsModalOpen(false); resetSearchForm(); setEditingCampaign(null); }}
         title={editingCampaign ? 'Edit Search Campaign' : 'Create Search Campaign'}
@@ -1576,7 +1576,7 @@ export function LeadGenCampaignsTab({ agentId }) {
       {/* ===================================================== */}
       {/* POST CAMPAIGN MODAL */}
       {/* ===================================================== */}
-      <Modal
+      <Modal usePortal
         isOpen={isModalOpen && modalType === 'post'}
         onClose={() => { setIsModalOpen(false); resetPostForm(); }}
         title="Create Post Campaign"

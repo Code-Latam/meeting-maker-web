@@ -1514,7 +1514,7 @@ const handleSearchInfluencers = async () => {
       {/* ===================================================== */}
       {/* KEYWORD CAMPAIGN MODAL */}
       {/* ===================================================== */}
-      <Modal
+      <Modal usePortal
         isOpen={isModalOpen && modalType === 'keyword'}
         onClose={() => { setIsModalOpen(false); resetKeywordForm(); }}
         title="Create Keyword Search Campaign"
@@ -1613,7 +1613,7 @@ const handleSearchInfluencers = async () => {
       {/* ===================================================== */}
       {/* INFLUENCER CAMPAIGN MODAL (Create & Edit) */}
       {/* ===================================================== */}
-      <Modal
+      <Modal usePortal
         isOpen={isModalOpen && modalType === 'influencer'}
         onClose={() => { setIsModalOpen(false); resetInfluencerForm(); }}
         title={editingCampaign ? 'Edit Influencer Following Campaign' : 'Create Influencer Following Campaign'}
@@ -1691,7 +1691,7 @@ const handleSearchInfluencers = async () => {
       {/* ===================================================== */}
       {/* COMMENT REPLY CAMPAIGN MODAL */}
       {/* ===================================================== */}
-      <Modal
+      <Modal usePortal
         isOpen={isModalOpen && modalType === 'commentreply'}
         onClose={() => { setIsModalOpen(false); resetCommentReplyForm(); }}
         title="Create Comment Reply Campaign"
@@ -1776,7 +1776,7 @@ const handleSearchInfluencers = async () => {
       {/* ===================================================== */}
       {/* MARKET CONNECTIONS CAMPAIGN MODAL */}
       {/* ===================================================== */}
-      <Modal
+      <Modal usePortal
         isOpen={isModalOpen && modalType === 'marketconnections'}
         onClose={() => { setIsModalOpen(false); resetMarketConnectionsForm(); }}
         title={editingCampaign ? 'Edit Message to Connections Campaign' : 'Create Message to First Connections Campaign'}
@@ -1879,7 +1879,7 @@ const handleSearchInfluencers = async () => {
       {/* ===================================================== */}
       {/* MARKET EMAIL CAMPAIGN MODAL */}
       {/* ===================================================== */}
-      <Modal
+      <Modal usePortal
         isOpen={isModalOpen && modalType === 'marketemail'}
         onClose={() => { setIsModalOpen(false); resetMarketEmailForm(); }}
         title={editingCampaign ? 'Edit Email Campaign' : 'Create Email Campaign (Message to People with Emails)'}
@@ -1983,7 +1983,7 @@ const handleSearchInfluencers = async () => {
       {/* ===================================================== */}
       {/* FIND INFLUENCERS MODAL */}
       {/* ===================================================== */}
-      <Modal
+      <Modal usePortal
         isOpen={isFindInfluencersOpen}
         onClose={() => { setIsFindInfluencersOpen(false); setSearchResults([]); setSelectedInfluencers([]); }}
         title="🔍 Find Influencers"
