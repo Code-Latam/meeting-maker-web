@@ -163,8 +163,10 @@ export const activityService = {
 
   /**
    * Build a clickable LinkedIn URL from a post identifier.
-   * Handles: full https URLs, URNs (urn:li:activity:..., urn:li:share:...),
-   * and bare numeric activity IDs (Unipile formats vary).
+   * Handles: full https URLs, URNs (urn:li:activity:..., urn:li:ugcPost:...,
+   * urn:li:share:...) and bare numeric activity IDs (Unipile formats vary).
+   * The full URN (type included) is kept in the feed/update path — stripping
+   * the type breaks non-activity URNs like ugcPost.
    * @param {Object} linkedin - The event's linkedin object
    * @returns {string|null} URL, or null if no identifier is present
    */
@@ -179,13 +181,10 @@ export const activityService = {
       // Already a full URL (share_url from Unipile)
       if (/^https?:\/\//i.test(value)) return value;
 
-      // urn:li:share:<id> → feed/update form
-      const shareMatch = value.match(/^urn:li:share:(.+)$/i);
-      if (shareMatch) return `https://www.linkedin.com/feed/update/${shareMatch[1]}/`;
-
-      // urn:li:activity:<id> → use the numeric id directly
-      const activityMatch = value.match(/^urn:li:activity:(.+)$/i);
-      if (activityMatch) return `https://www.linkedin.com/feed/update/${activityMatch[1]}/`;
+      // Full URN → feed/update with the URN kept intact
+      if (/^urn:li:/i.test(value)) {
+        return `https://www.linkedin.com/feed/update/${value}/`;
+      }
 
       // Bare numeric activity id
       if (/^\d{5,}$/.test(value)) return `https://www.linkedin.com/feed/update/${value}/`;
