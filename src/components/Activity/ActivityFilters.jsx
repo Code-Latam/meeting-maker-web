@@ -32,7 +32,9 @@ export function ActivityFilters({
   onSearchChange,
   counts = null,
   className = '',
-  showDirection = true // ✅ NEW: Allow hiding direction filter
+  showDirection = true, // ✅ Allow hiding direction filter
+  showChannel = true, // ✅ Allow hiding channel filter (engagement/post feeds are LinkedIn-only)
+  showSearch = true // ✅ Allow hiding the person-name search (not supported by post/engagement feeds)
 }) {
   const [localSearch, setLocalSearch] = useState(searchQuery || '');
   const searchTimeout = useRef(null);
@@ -72,6 +74,7 @@ export function ActivityFilters({
   return (
     <div className={`space-y-3 ${className}`}>
       {/* Search Bar */}
+      {showSearch && (
       <div className="relative">
         <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
           <span className="text-gray-400">🔍</span>
@@ -93,6 +96,7 @@ export function ActivityFilters({
           </button>
         )}
       </div>
+      )}
 
       {/* Time Range */}
       <div className="flex flex-wrap gap-1.5">
@@ -124,7 +128,8 @@ export function ActivityFilters({
 
       {/* Channel & Direction */}
       <div className="flex flex-wrap gap-2">
-        {/* Channel */}
+        {/* Channel - ✅ Conditionally shown */}
+        {showChannel && (
         <div className="flex gap-1 bg-gray-100 rounded-lg p-1">
           {CHANNELS.map((ch) => {
             const isActive = channel === ch.value;
@@ -144,6 +149,7 @@ export function ActivityFilters({
             );
           })}
         </div>
+        )}
 
         {/* Direction - ✅ Conditionally shown */}
         {showDirection && (

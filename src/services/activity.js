@@ -88,6 +88,131 @@ export const activityService = {
   },
 
   /**
+   * Fetch published LinkedIn posts (article engine, auto + manual)
+   * @param {Object} params - Query parameters
+   * @param {string} params.timeRange - Time range preset (default: 'last_7_days')
+   * @param {number} params.limit - Number of activities (default: 20, max: 100)
+   * @param {string} params.cursor - Keyset cursor for pagination
+   * @returns {Promise<Object>} Activity data with pagination
+   */
+  async fetchPublishedPosts(params = {}) {
+    try {
+      const { timeRange = 'last_7_days', limit = 20, cursor = null } = params;
+
+      const queryParams = new URLSearchParams();
+      queryParams.append('timeRange', timeRange);
+      queryParams.append('limit', limit.toString());
+      if (cursor) {
+        queryParams.append('cursor', cursor);
+      }
+
+      const response = await api.get(`/api/activity/posts?${queryParams.toString()}`);
+
+      return {
+        success: true,
+        data: response.data.data,
+        error: null
+      };
+    } catch (error) {
+      console.error('Error fetching published posts:', error);
+      return {
+        success: false,
+        data: null,
+        error: error.response?.data?.error || 'Failed to fetch published posts'
+      };
+    }
+  },
+
+  /**
+   * Fetch engagement activities (likes, comments, replies, connections)
+   * @param {Object} params - Query parameters
+   * @param {string} params.type - 'all' | 'like' | 'comment' | 'comment_reply' | 'connection_sent' | 'connection_accepted'
+   * @param {string} params.timeRange - Time range preset (default: 'last_7_days')
+   * @param {number} params.limit - Number of activities (default: 20, max: 100)
+   * @param {string} params.cursor - Keyset cursor for pagination
+   * @returns {Promise<Object>} Activity data with pagination
+   */
+  async fetchEngagement(params = {}) {
+    try {
+      const { type = 'all', timeRange = 'last_7_days', limit = 20, cursor = null } = params;
+
+      const queryParams = new URLSearchParams();
+      queryParams.append('type', type);
+      queryParams.append('timeRange', timeRange);
+      queryParams.append('limit', limit.toString());
+      if (cursor) {
+        queryParams.append('cursor', cursor);
+      }
+
+      const response = await api.get(`/api/activity/engagement?${queryParams.toString()}`);
+
+      return {
+        success: true,
+        data: response.data.data,
+        error: null
+      };
+    } catch (error) {
+      console.error('Error fetching engagement activity:', error);
+      return {
+        success: false,
+        data: null,
+        error: error.response?.data?.error || 'Failed to fetch engagement activity'
+      };
+    }
+  },
+
+  /**
+   * Get icon for an engagement activity type
+   * @param {string} type - Engagement activity type
+   * @returns {string} Icon emoji
+   */
+  getEngagementIcon(type) {
+    return {
+      published_post: '📝',
+      like: '👍',
+      comment: '💬',
+      comment_reply: '↩️',
+      connection_sent: '📤',
+      connection_accepted: '🤝'
+    }[type] || '📌';
+  },
+
+  /**
+   * Get human label for an engagement activity type
+   * @param {string} type - Engagement activity type
+   * @returns {string} Label
+   */
+  getEngagementLabel(type) {
+    return {
+      published_post: 'Published a post',
+      like: 'Liked a post',
+      comment: 'Commented on a post',
+      comment_reply: 'Replied to a comment',
+      connection_sent: 'Sent a connection request',
+      connection_accepted: 'Connection accepted'
+    }[type] || type;
+  },
+
+  /**
+   * Get human label for an engagement activity source
+   * @param {string} kind - source.kind value
+   * @returns {string} Label
+   */
+  getEngagementSourceLabel(kind) {
+    return {
+      auto_publish: 'Auto-published',
+      manual_publish: 'Manual publish',
+      keyword_campaign: 'Keyword Campaign',
+      influencer_campaign: 'Influencer Campaign',
+      comment_reply_campaign: 'Comment Reply',
+      boost: 'Boost',
+      invite_sent: 'Connection',
+      invite_accepted: 'Connection',
+      inbound_accepted: 'Inbound request'
+    }[kind] || null;
+  },
+
+  /**
    * Get relative time string (e.g., "2 min ago", "3 hours ago", "Yesterday")
    * @param {Date} date - The date to format
    * @returns {string} Relative time string
