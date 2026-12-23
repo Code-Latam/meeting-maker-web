@@ -14,6 +14,7 @@ export function ActivityEventCard({ activity }) {
   const label = activityService.getEngagementLabel(type);
   const time = activityService.getRelativeTime(occurredAt);
   const sourceLabel = activityService.getEngagementSourceLabel(source.kind);
+  const postTitle = linkedin.postTitle || null;
 
   const isConnection = type === 'connection_sent' || type === 'connection_accepted';
   const fullName = linkedin.fullName || null;
@@ -29,6 +30,8 @@ export function ActivityEventCard({ activity }) {
   } else if (text) {
     body = activityService.truncateMessage(text, 300);
   }
+
+  const titleFor = postTitle ? activityService.truncateMessage(postTitle, 120) : null;
 
   const profileUrl = linkedin.profileUrl
     || (linkedin.publicId ? `https://www.linkedin.com/in/${linkedin.publicId}/` : null);
@@ -48,6 +51,13 @@ export function ActivityEventCard({ activity }) {
           {time}
         </span>
       </div>
+
+      {/* Post title (article title for published posts / post excerpt for engagements) */}
+      {titleFor && (
+        <p className="text-sm font-medium text-gray-800 leading-snug">
+          {titleFor}
+        </p>
+      )}
 
       {/* Body */}
       {body && (
