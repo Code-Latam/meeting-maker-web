@@ -162,6 +162,39 @@ export const activityService = {
   },
 
   /**
+   * Build a clickable LinkedIn URL from a post identifier.
+   * Handles: full https URLs, URNs (urn:li:activity:..., urn:li:share:...),
+   * and bare numeric activity IDs (Unipile formats vary).
+   * @param {Object} linkedin - The event's linkedin object
+   * @returns {string|null} URL, or null if no identifier is present
+   */
+  getPostUrl(linkedin = {}) {
+    const candidates = [linkedin.postUrl, linkedin.postUrn, linkedin.postId];
+
+    for (const candidate of candidates) {
+      if (!candidate || typeof candidate !== 'string') continue;
+      const value = candidate.trim();
+      if (!value) continue;
+
+      // Already a full URL (share_url from Unipile)
+      if (/^https?:\/\//i.test(value)) return value;
+
+      // urn:li:share:<id> → feed/update form
+      const shareMatch = value.match(/^urn:li:share:(.+)$/i);
+      if (shareMatch) return `https://www.linkedin.com/feed/update/${shareMatch[1]}/`;
+
+      // urn:li:activity:<id> → use the numeric id directly
+      const activityMatch = value.match(/^urn:li:activity:(.+)$/i);
+      if (activityMatch) return `https://www.linkedin.com/feed/update/${activityMatch[1]}/`;
+
+      // Bare numeric activity id
+      if (/^\d{5,}$/.test(value)) return `https://www.linkedin.com/feed/update/${value}/`;
+    }
+
+    return null;
+  },
+
+  /**
    * Get icon for an engagement activity type
    * @param {string} type - Engagement activity type
    * @returns {string} Icon emoji

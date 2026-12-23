@@ -33,6 +33,9 @@ export function ActivityEventCard({ activity }) {
   const profileUrl = linkedin.profileUrl
     || (linkedin.publicId ? `https://www.linkedin.com/in/${linkedin.publicId}/` : null);
 
+  // Build a clickable URL from postUrl / postUrn / postId (handles URNs + bare ids)
+  const postLink = activityService.getPostUrl(linkedin);
+
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-4 space-y-2">
       {/* Header row: icon + label + time */}
@@ -60,9 +63,9 @@ export function ActivityEventCard({ activity }) {
             {sourceLabel}
           </span>
         )}
-        {linkedin.postUrl && (
+        {postLink && (
           <a
-            href={linkedin.postUrl}
+            href={postLink}
             target="_blank"
             rel="noreferrer"
             className="text-xs text-primary-600 hover:text-primary-700 font-medium transition-colors"
@@ -70,12 +73,12 @@ export function ActivityEventCard({ activity }) {
             🔗 View post on LinkedIn →
           </a>
         )}
-        {!linkedin.postUrl && (linkedin.postUrn || linkedin.postId) && (
+        {!postLink && (linkedin.postUrn || linkedin.postId) && (
           <code className="text-xs text-gray-400 truncate max-w-[220px]" title={linkedin.postUrn || linkedin.postId}>
             {linkedin.postUrn || linkedin.postId}
           </code>
         )}
-        {!linkedin.postUrl && profileUrl && (
+        {!postLink && profileUrl && (
           <a
             href={profileUrl}
             target="_blank"
