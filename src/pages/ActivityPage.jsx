@@ -21,7 +21,7 @@ export function ActivityPage() {
                 : 'text-gray-500 hover:text-gray-700'
             }`}
           >
-            Activity
+            Messages
           </button>
           <button
             onClick={() => setTab('posts')}

@@ -195,7 +195,7 @@ export function ActivityTab() {
     return (
       <div className="space-y-4">
         <div className="text-center">
-          <h2 className="text-xl font-semibold text-gray-800">📋 Activity</h2>
+          <h2 className="text-xl font-semibold text-gray-800">📋 Messages</h2>
           <p className="text-sm text-gray-500 mt-1">
             Recent messages from your leads and agents
           </p>
@@ -210,7 +210,7 @@ export function ActivityTab() {
       <div className="space-y-4 pb-4">
         {/* Header */}
         <div className="text-center">
-          <h2 className="text-xl font-semibold text-gray-800">📋 Activity</h2>
+          <h2 className="text-xl font-semibold text-gray-800">📋 Messages</h2>
           <p className="text-sm text-gray-500 mt-1">
             Recent messages from your leads and agents
           </p>
