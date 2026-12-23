@@ -4,6 +4,7 @@ import { useAuthStore, useUIStore } from '../../store';
 import { MobileNav } from './MobileNav';
 import { DesktopSidebar } from './DesktopSidebar';
 import { Header } from './Header';
+import { CommandPalette } from './CommandPalette';
 import { Toast } from '../Common/Toast';
 import { SetupBanner } from './SetupBanner';
 
@@ -47,6 +48,7 @@ export function AppLayout() {
               </div>
             </main>
           </div>
+          <CommandPalette />
         </div>
       )}
       <Toast />

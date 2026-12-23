@@ -12,10 +12,11 @@ import {
   CircleAlert,
   Calendar,
   ChevronRight,
+  Info,
 } from 'lucide-react';
 
 export function UserMenu() {
-  const { user, client, agencyClient, logout } = useAuthStore();
+  const { user, client, agencyClient, isChildClient, logout } = useAuthStore();
   const { activeClientId } = useAppStore();
   const { userMenuOpenSignal } = useUIStore();
   const buttonRef = useRef(null);
@@ -379,6 +380,22 @@ export function UserMenu() {
             <ChevronRight size={14} className="text-gray-400" />
           </button>
         </div>
+
+        {/* About */}
+        {!isChildClient && (
+          <div className="px-4 py-3 border-b border-gray-100">
+            <button
+              onClick={() => navigate('/about')}
+              className="w-full flex items-center justify-between text-sm text-gray-600 hover:text-gray-900"
+            >
+              <span className="flex items-center gap-1.5">
+                <Info size={16} className="text-gray-400" />
+                About
+              </span>
+              <ChevronRight size={14} className="text-gray-400" />
+            </button>
+          </div>
+        )}
 
         <div className="p-1">
           <Menu.Item>

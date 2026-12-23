@@ -7,7 +7,7 @@ import { Menu as MenuIcon, Bot } from 'lucide-react';
 export function Header() {
   const { user, client, agencyClient, isChildClient } = useAuthStore();
   const { activeClientId } = useAppStore();
-  const { isMobile, toggleSidebar } = useUIStore();
+  const { isMobile, toggleSidebar, isSidebarOpen } = useUIStore();
   const [displayName, setDisplayName] = useState('User');
   const [isAgency, setIsAgency] = useState(false);
   const [isViewingChild, setIsViewingChild] = useState(false);
@@ -55,6 +55,8 @@ export function Header() {
               onClick={toggleSidebar}
               className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-colors flex-shrink-0"
               aria-label="Toggle sidebar"
+              aria-expanded={isSidebarOpen}
+              aria-controls="sidebar-nav"
             >
               <MenuIcon size={20} />
             </button>

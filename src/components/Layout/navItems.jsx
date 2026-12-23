@@ -7,41 +7,65 @@ import {
   Newspaper,
   Rocket,
   TrendingUp,
+  Calendar,
   Info,
   Landmark,
   CalendarCheck,
 } from 'lucide-react';
 
-export const navItems = [
-  { id: 'dashboard', icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
-  { id: 'agents', icon: Bot, label: 'Agents', path: '/' },
-  { id: 'meetings', icon: CalendarCheck, label: 'Meetings', path: '/meetings' },
-  { id: 'activity', icon: Activity, label: 'Activity', path: '/activity' },
-  { id: 'crm', icon: Building2, label: 'CRM', path: '/crm' },
-  { id: 'boost', icon: Rocket, label: 'Boost', path: '/boost' },
-  { id: 'ranking', icon: TrendingUp, label: 'Ranking', path: '/ranking' },
-  { id: 'blog', icon: Newspaper, label: 'Blog & Post', path: '/blog' },
-  { id: 'templates', icon: LayoutTemplate, label: 'Templates', path: '/templates' },
-  { id: 'about', icon: Info, label: 'About', path: '/about' },
+export const navGroups = [
+  {
+    id: 'workspace',
+    label: 'Workspace',
+    items: [
+      { id: 'dashboard', icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard' },
+      { id: 'agents', icon: Bot, label: 'AI Agents', path: '/' },
+      { id: 'activity', icon: Activity, label: 'Activity', path: '/activity' },
+      { id: 'meetings', icon: CalendarCheck, label: 'Meetings', path: '/meetings' },
+      { id: 'crm', icon: Building2, label: 'CRM', path: '/crm' },
+    ],
+  },
+  {
+    id: 'growth',
+    label: 'Growth Engine',
+    items: [
+      { id: 'boost', icon: Rocket, label: 'Boost', path: '/boost' },
+      { id: 'ranking', icon: TrendingUp, label: 'Ranking', path: '/ranking' },
+      { id: 'blog', icon: Newspaper, label: 'Content Studio', path: '/blog' },
+    ],
+  },
+  {
+    id: 'resources',
+    label: 'Resources',
+    items: [{ id: 'templates', icon: LayoutTemplate, label: 'Templates', path: '/templates' }],
+  },
+  {
+    id: 'management',
+    label: 'Management',
+    agencyOnly: true,
+    items: [{ id: 'agency', icon: Landmark, label: 'Agency Management', path: '/agency' }],
+  },
 ];
 
-export const agencyNavItem = { id: 'agency', icon: Landmark, label: 'Agency', path: '/agency' };
+// Palette-only destinations (kept here so titles live in one place)
+export const secondaryNavItems = [
+  { id: 'calendar', icon: Calendar, label: 'Calendar', path: '/calendar', childBlocked: true },
+  { id: 'about', icon: Info, label: 'About', path: '/about', childBlocked: true },
+];
 
-export function filterNavItems({ isChildClient = false, isAgency = false } = {}) {
-  let items = [...navItems];
+const CHILD_BLOCKED_IDS = ['agents', 'ranking', 'templates'];
 
-  if (isChildClient) {
-    items = items.filter((i) => !['agents', 'ranking', 'about', 'templates'].includes(i.id));
-  }
-
-  if (isAgency) {
-    items.push(agencyNavItem);
-  }
-
-  return items;
+export function filterNavGroups({ isChildClient = false, isAgency = false } = {}) {
+  return navGroups
+    .filter((g) => !g.agencyOnly || isAgency)
+    .map((g) => ({
+      ...g,
+      items: g.items.filter((i) => !(isChildClient && CHILD_BLOCKED_IDS.includes(i.id))),
+    }))
+    .filter((g) => g.items.length > 0);
 }
 
-export function isNavItemActive(item, pathname) {
-  if (item.id === 'agents') return pathname === '/';
-  return pathname === item.path;
+// Flat contract — MobileNav and CommandPalette consume this; signature unchanged
+export function filterNavItems(opts = {}) {
+  return filterNavGroups(opts).flatMap((g) => g.items);
 }
