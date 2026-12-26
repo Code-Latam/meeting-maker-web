@@ -113,6 +113,9 @@ export function HelpPage() {
               Creating Your First Agent <span className="text-xs bg-green-500 text-white px-2 py-0.5 rounded-full ml-2">Persona & goals</span>
             </h2>
             <ul className="space-y-2">
+              <li className="bg-blue-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
+                <strong>Note:</strong> Creating an agent manually is usually not necessary — the subscription process already created all the agents you need (BDR, Marketing Manager, CSR, and SEO Manager). Use this section only if you want to add another agent or a different role.
+              </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
                 Go to the <strong>Agents</strong> tab in the main navigation.
               </li>
@@ -223,42 +226,10 @@ export function HelpPage() {
           {/* Assigning People to Agents */}
           <section className="border-b border-gray-200 pb-6">
             <h2 className="text-lg font-bold text-primary-600 mb-3">
-              Assigning People to Agents <span className="text-xs bg-green-500 text-white px-2 py-0.5 rounded-full ml-2">3 methods + Campaign AI</span>
+              Assigning People to Agents <span className="text-xs bg-green-500 text-white px-2 py-0.5 rounded-full ml-2">Campaign AI</span>
             </h2>
 
-            <h3 className="text-base font-semibold text-primary-700 mt-4 mb-2">1. Individually</h3>
-            <ul className="space-y-2 mb-4">
-              <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                Go to a LinkedIn profile page.
-              </li>
-              <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                Use the "Add to Meeting Maker" option to assign the person to an agent.
-              </li>
-              <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                Choose an agent and a group (or create a new group).
-              </li>
-              <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                The person will appear in the agent's persons list.
-              </li>
-            </ul>
-
-            <h3 className="text-base font-semibold text-primary-700 mt-4 mb-2">2. Using LinkedIn Lists (bulk export)</h3>
-            <ul className="space-y-2 mb-4">
-              <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                Use LinkedIn search filters (people, posts, companies) to build your target list.
-              </li>
-              <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                Go to the <strong>Agents</strong> tab and select your agent.
-              </li>
-              <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                Use the export functionality to add profiles in bulk.
-              </li>
-              <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                All profiles from selected pages will be added to the agent.
-              </li>
-            </ul>
-
-            <h3 className="text-base font-semibold text-primary-700 mt-4 mb-2">3. Campaigns <span className="text-xs bg-green-500 text-white px-2 py-0.5 rounded-full ml-2">AI qualification + continuous</span></h3>
+            <h3 className="text-base font-semibold text-primary-700 mt-4 mb-2">Campaigns <span className="text-xs bg-green-500 text-white px-2 py-0.5 rounded-full ml-2">AI qualification + continuous</span></h3>
             <ul className="space-y-2">
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
                 Campaigns are part of the agent setup. Open your agent from the <strong>Agents</strong> tab and go to the <strong>Campaigns</strong> tab.
