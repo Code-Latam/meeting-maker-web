@@ -118,32 +118,8 @@ export function AboutTab() {
 
   const videos = [
     {
-      title: 'General Overview of The Meeting Maker',
-      url: 'https://www.youtube.com/watch?v=uu9_BWFRmwc'
-    },
-    {
-      title: 'How to setup your Meeting Maker agents',
-      url: 'https://www.youtube.com/watch?v=_DDo2W2iTto'
-    },
-    {
-      title: 'How to setup your outreach campaigns',
-      url: 'https://www.youtube.com/watch?v=ZWfAKzQZNXU'
-    },
-    {
-      title: 'How to setup you marketing campaigns',
-      url: 'https://www.youtube.com/watch?v=rbLqj2U-3Gg'
-    },
-    {
-      title: 'How to read your Dashboard',
-      url: 'https://www.youtube.com/watch?v=gr1KXkcBHKQ'
-    },
-    {
-      title: 'How to manage your CRM',
-      url: 'https://www.youtube.com/watch?v=Q50jAVTS5cU'
-    },
-    {
-      title: 'How to monitor activity and conversions',
-      url: 'https://studio.youtube.com/video/zpkwrOGdMWA/edit'
+      title: 'Video Guides to the Meeting Maker',
+      url: 'https://www.youtube.com/@meetingmaker'
     }
   ];
 
