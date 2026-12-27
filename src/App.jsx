@@ -22,16 +22,37 @@ import { BlogSettingsPage } from './pages/BlogSettingsPage';
 import { TemplatesPage } from './pages/TemplatesPage';
 import { CalendarSettingsPage } from './pages/CalendarSettingsPage';
 import { MeetingsPage } from './pages/MeetingsPage';
+import { UpgradeWall } from './components/Layout/UpgradeWall';
 
 // ✅ Route Guard for child clients using isChildClient from store
 const ChildClientGuard = ({ children }) => {
   const { isChildClient } = useAuthStore();
-  
+
   if (isChildClient) {
     // Redirect child clients away from restricted pages
     return <Navigate to="/dashboard" replace />;
   }
-  
+
+  return children;
+};
+
+// ✅ Upgrade wall: free-plan users can't use the app.
+// Exemptions: agency users (pay at agency level) and child clients
+// (the agency pays for them).
+const UpgradeGuard = ({ children }) => {
+  const { client, isChildClient } = useAuthStore();
+
+  const plan = client?.plan || 'free';
+  const isAgency = client?.isAgency === true;
+  const hasParent =
+    client?.parentClientId !== null && client?.parentClientId !== undefined;
+
+  const needsUpgrade = plan === 'free' && !isAgency && !hasParent && !isChildClient;
+
+  if (needsUpgrade) {
+    return <UpgradeWall />;
+  }
+
   return children;
 };
 
@@ -59,10 +80,16 @@ function App() {
       <Route path="/invoice" element={<InvoicePage />} />
       
       {/* ✅ Protected routes - wrapped with authentication check */}
-      <Route 
-        path="/" 
+      <Route
+        path="/"
         element={
-          isAuthenticated ? <AppLayout /> : <Navigate to="/login" replace />
+          isAuthenticated ? (
+            <UpgradeGuard>
+              <AppLayout />
+            </UpgradeGuard>
+          ) : (
+            <Navigate to="/login" replace />
+          )
         }
       >
         {/* ✅ Agents - blocked for child clients */}

@@ -40,9 +40,8 @@ export function AboutTab() {
   const getPlanDisplay = () => {
     const planMap = {
       'free': { label: 'Free', color: 'text-gray-500', bg: 'bg-gray-100' },
-      'postboost': { label: '🚀 Post Boost', color: 'text-purple-600', bg: 'bg-purple-50' },
-      'marketing': { label: '📊 Marketing', color: 'text-blue-600', bg: 'bg-blue-50' },
-      'premium': { label: '💎 Premium', color: 'text-yellow-600', bg: 'bg-yellow-50' }
+      'premium': { label: '💎 Premium', color: 'text-yellow-600', bg: 'bg-yellow-50' },
+      'agency': { label: '🏢 Agency', color: 'text-purple-600', bg: 'bg-purple-50' }
     };
     return planMap[plan] || planMap['free'];
   };
@@ -61,30 +60,6 @@ export function AboutTab() {
         upgradeMessage: 'Upgrade to unlock all features',
         upgradeLink: 'https://www.meetingmaker.tech/dashboard'
       },
-      'postboost': {
-        features: [
-          { name: '🤖 Agents', enabled: false },
-          { name: '📊 LinkedIn Authority Ranking', enabled: true },
-          { name: '📤 Export Data', enabled: false },
-          { name: '📊 Dashboard', enabled: false },
-          { name: '🏢 CRM', enabled: false },
-          { name: '🚀 Boost Posts', enabled: true }
-        ],
-        upgradeMessage: 'Upgrade to Marketing or Premium to unlock more features',
-        upgradeLink: 'https://www.meetingmaker.tech/dashboard'
-      },
-      'marketing': {
-        features: [
-          { name: '🤖 Agents', enabled: true },
-          { name: '📊 LinkedIn Authority Ranking', enabled: true },
-          { name: '📤 Export Data', enabled: false },
-          { name: '📊 Dashboard', enabled: false },
-          { name: '🏢 CRM', enabled: true },
-          { name: '🚀 Boost Posts', enabled: true }
-        ],
-        upgradeMessage: 'Upgrade to Premium for CRM access and more agent roles',
-        upgradeLink: 'https://www.meetingmaker.tech/dashboard'
-      },
       'premium': {
         features: [
           { name: '🤖 Agents', enabled: true },
@@ -95,6 +70,18 @@ export function AboutTab() {
           { name: '🚀 Boost Posts', enabled: true }
         ],
         upgradeMessage: "You're on the Premium plan - full access!",
+        upgradeLink: 'https://www.meetingmaker.tech/dashboard'
+      },
+      'agency': {
+        features: [
+          { name: '🤖 Agents', enabled: true },
+          { name: '📊 LinkedIn Authority Ranking', enabled: true },
+          { name: '📤 Export Data', enabled: true },
+          { name: '📊 Dashboard', enabled: true },
+          { name: '🏢 CRM', enabled: true },
+          { name: '🚀 Boost Posts', enabled: true }
+        ],
+        upgradeMessage: "You're on the Agency plan - full access for your whole team!",
         upgradeLink: 'https://www.meetingmaker.tech/dashboard'
       }
     };
@@ -119,7 +106,7 @@ export function AboutTab() {
   const videos = [
     {
       title: 'Video Guides to the Meeting Maker',
-      url: 'https://www.youtube.com/@meetingmaker'
+    url: 'https://www.youtube.com/@meetingmaker'
     }
   ];
 
@@ -139,7 +126,7 @@ export function AboutTab() {
           <span className={`text-sm font-medium ${planDisplay.color}`}>
             {planDisplay.label}
           </span>
-          {plan !== 'premium' && plan !== 'free' && (
+          {plan !== 'free' && (
             <span className="text-xs text-gray-400">· {features.features.filter(f => f.enabled).length} features</span>
           )}
         </div>
