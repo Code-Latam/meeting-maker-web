@@ -15,7 +15,7 @@ export function UpgradeWall() {
           Upgrade required
         </h1>
         <p className="text-gray-600 mb-6">
-          Your account is on the <strong>Free</strong> plan. Meeting Maker is a
+          Your trial has <strong>expired</strong>. Meeting Maker is a
           paid product — upgrade to unlock agents, campaigns, CRM, and more.
         </p>
 
