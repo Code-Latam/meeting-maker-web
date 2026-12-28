@@ -2,8 +2,8 @@ import React from 'react';
 import { useAuthStore } from '../../store';
 
 // Free-plan users get an upgrade wall instead of the app.
-// Exemptions: agency users (they pay at the agency level) and child clients
-// (the agency pays for them).
+// Agency users themselves are exempt; agency children are gated by their
+// own plan (same as standalone free users).
 export function UpgradeWall() {
   const { client, logout } = useAuthStore();
 

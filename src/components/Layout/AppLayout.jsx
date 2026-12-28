@@ -9,7 +9,7 @@ import { Toast } from '../Common/Toast';
 import { SetupBanner } from './SetupBanner';
 
 export function AppLayout() {
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, refreshClient } = useAuthStore();
   const { isMobile } = useUIStore();
   const navigate = useNavigate();
 
@@ -18,6 +18,14 @@ export function AppLayout() {
       navigate('/login');
     }
   }, [isAuthenticated, navigate]);
+
+  // Re-check the client's plan periodically so a cancellation made while the
+  // tab is open flips the user to the upgrade wall without a page reload.
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const id = setInterval(() => refreshClient(), 60000);
+    return () => clearInterval(id);
+  }, [isAuthenticated, refreshClient]);
 
   if (!isAuthenticated) {
     return null;

@@ -37,17 +37,16 @@ const ChildClientGuard = ({ children }) => {
 };
 
 // ✅ Upgrade wall: free-plan users can't use the app.
-// Exemptions: agency users (pay at agency level) and child clients
-// (the agency pays for them).
+// Agency users themselves are exempt (they pay at the agency level), but
+// agency CHILDREN are gated by their OWN plan — a child on free (e.g. an
+// expired trial) sees the wall just like a standalone free user.
 const UpgradeGuard = ({ children }) => {
-  const { client, isChildClient } = useAuthStore();
+  const { client } = useAuthStore();
 
   const plan = client?.plan || 'free';
   const isAgency = client?.isAgency === true;
-  const hasParent =
-    client?.parentClientId !== null && client?.parentClientId !== undefined;
 
-  const needsUpgrade = plan === 'free' && !isAgency && !hasParent && !isChildClient;
+  const needsUpgrade = plan === 'free' && !isAgency;
 
   if (needsUpgrade) {
     return <UpgradeWall />;

@@ -238,6 +238,25 @@ export const useAuthStore = create(
     const response = await api.get('/auth/me');
     if (response.data?.client) {
       const clientData = response.data.client;
+
+      // ⚠️ Subscription lost while the tab was open (cancel / trial expiry /
+      // suspension): surface the upgrade wall immediately instead of letting
+      // the user keep working on the stale plan until the next page load.
+      // Agency users themselves are exempt (they pay at the agency level),
+      // but agency children are gated by their own plan — same as standalone
+      // free users — so a child's downgrade trips the wall too.
+      const prevPlan = get().client?.plan;
+      const wasPaid = prevPlan === 'premium' || prevPlan === 'agency';
+      const nowFree = clientData?.plan === 'free';
+      const isAgencyUser = clientData?.isAgency === true;
+      if (wasPaid && nowFree && !isAgencyUser) {
+        console.warn('💳 Plan downgraded to free while session was open — showing upgrade wall');
+        useUIStore.getState().showToast(
+          'Your subscription was canceled — please upgrade to continue.',
+          'warning'
+        );
+      }
+
       localStorage.setItem('client', JSON.stringify(clientData));
       
       const isActuallyChild = clientData?.parentClientId !== null && 
