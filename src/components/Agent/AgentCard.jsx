@@ -3,7 +3,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount = 0, emailCount = 0, articleCount = 0 }) {
+export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount = 0, emailCount = 0, articleCount = 0, enterDelay = 0 }) {
   const navigate = useNavigate();
 
   const isSEO = agent.role === 'SEO Manager';
@@ -76,8 +76,17 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
       className={`group relative overflow-hidden rounded-xl h-56 bg-gray-900 cursor-pointer shadow-lg shadow-black/20 transition-all duration-300 hover:shadow-2xl hover:-translate-y-0.5 ${
         isSelected ? 'ring-2 ring-primary-500 ring-offset-2' : ''
       }`}
+      style={{
+        animation: `cardFlyIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) ${enterDelay}ms both`,
+      }}
       onClick={() => onEdit(agent)}
     >
+      <style>{`
+        @keyframes cardFlyIn {
+          from { opacity: 0; transform: translateY(64px) scale(0.9); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+      `}</style>
       {bgImage && (
         <div
           className="absolute inset-0 pointer-events-none transition-transform duration-500 group-hover:scale-105"

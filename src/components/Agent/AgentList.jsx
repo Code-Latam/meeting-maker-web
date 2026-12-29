@@ -406,12 +406,13 @@ export function AgentList({ onEditAgent }) {
       {renderCompanyBanner()}
 
       <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0 xl:grid-cols-3">
-        {agents.map((agent) => {
+        {agents.map((agent, index) => {
           const counts = countsMap[agent._id] || { linkedin: 0, email: 0, articles: 0 };
           return (
             <AgentCard
               key={agent._id}
               agent={agent}
+              enterDelay={Math.min(index * 160, 960)}
               onEdit={() => {
                 setSelectedId(agent._id);
                 onEditAgent(agent);

@@ -17,18 +17,21 @@
   --color-primary-900: #1e3a8a;
   --color-primary-950: #172554;
 
-  /* Neutral gray */
-  --color-gray-50: #fafafa;
-  --color-gray-100: #f5f5f5;
-  --color-gray-200: #e5e5e5;
-  --color-gray-300: #d4d4d4;
-  --color-gray-400: #a3a3a3;
-  --color-gray-500: #737373;
-  --color-gray-600: #525252;
-  --color-gray-700: #404040;
-  --color-gray-800: #262626;
-  --color-gray-900: #171717;
-  --color-gray-950: #0a0a0a;
+  /* Neutral gray — blue-tinted ramp for a cool corporate look */
+  --color-gray-50: #e9eef7;
+  --color-gray-100: #dde5f1;
+  --color-gray-200: #c8d3e4;
+  --color-gray-300: #b0bdd2;
+  --color-gray-400: #8b99b2;
+  --color-gray-500: #66758f;
+  --color-gray-600: #4c586e;
+  --color-gray-700: #3c4557;
+  --color-gray-800: #2b3342;
+  --color-gray-900: #1b212c;
+  --color-gray-950: #0e1219;
+
+  /* Cool white — retints all bg-white / text-white surfaces app-wide */
+  --color-white: #f7f9fd;
 
   /* Typography */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -87,7 +90,7 @@
   }
 
   .card {
-    background-color: white;
+    background-color: var(--color-white);
     border: 1px solid var(--color-gray-200);
     border-radius: 0.75rem;
     box-shadow: var(--shadow-sm);
@@ -186,7 +189,7 @@
     padding: 0.625rem 0.875rem;
     border: 1px solid var(--color-gray-300);
     border-radius: 0.75rem;
-    background-color: white;
+    background-color: var(--color-white);
     font-size: 0.875rem;
     color: var(--color-gray-900);
     min-height: 44px;
