@@ -10,6 +10,16 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
   const isCSR = agent.role === 'Custom Service Representative';
   const isMarketingManager = agent.role === 'Marketing Manager';
 
+  // Category background image: agent.role === AgentCategory.name, so the
+  // image is resolved from the category alone. Missing files simply don't
+  // render (CSS background fallback) — the card keeps its current look.
+  const slugify = (s) =>
+    String(s || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  const bgImage = agent.cardImage || (agent.role ? `images/agents/${slugify(agent.role)}.png` : '');
+
   const getStatusColor = (isActive) => {
     return isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500';
   };
@@ -60,12 +70,23 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
   };
 
   return (
-    <div 
-      className={`card p-4 cursor-pointer transition-all hover:shadow-md ${
+    <div
+      className={`card p-4 cursor-pointer transition-all hover:shadow-md relative overflow-hidden ${
         isSelected ? 'ring-2 ring-primary-500 bg-primary-50' : ''
       }`}
       onClick={() => onEdit(agent)}
     >
+      {bgImage && (
+        <div
+          className="absolute inset-0 pointer-events-none opacity-25"
+          style={{
+            backgroundImage: `url(/${bgImage})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        />
+      )}
+      <div className="relative">
       <div className="flex items-start justify-between">
         <div className="flex-1 min-w-0">
           <h3 className="text-sm lg:text-base font-semibold text-gray-900 truncate">
@@ -122,6 +143,7 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
             🗑️
           </button>
         </div>
+      </div>
       </div>
     </div>
   );
