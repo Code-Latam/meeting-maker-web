@@ -21,7 +21,9 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
   const bgImage = agent.cardImage || (agent.role ? `images/agents/${slugify(agent.role)}.png` : '');
 
   const getStatusColor = (isActive) => {
-    return isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500';
+    return isActive
+      ? 'bg-green-500/20 text-green-300 border border-green-400/30 backdrop-blur-sm'
+      : 'bg-white/10 text-gray-300 border border-white/20 backdrop-blur-sm';
   };
 
   const handleViewPersons = (e) => {
@@ -48,7 +50,7 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
       const isLow = articleCount < 5;
       return (
         <div className="mt-2 flex gap-1">
-          <span className={`inline-block px-2 py-0.5 text-xs rounded-full ${isLow ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>
+          <span className={`inline-block px-2 py-0.5 text-xs rounded-full border border-white/10 backdrop-blur-sm ${isLow ? 'bg-yellow-500/20 text-yellow-300' : 'bg-green-500/20 text-green-300'}`}>
             {isLow ? `⚠️ Low Articles (${articleCount})` : `✅ ${articleCount} articles published`}
           </span>
         </div>
@@ -59,10 +61,10 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
     const emailLow = emailCount < 50;
     return (
       <div className="mt-2 flex flex-wrap gap-1">
-        <span className={`inline-block px-2 py-0.5 text-xs rounded-full ${linkedinLow ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>
+        <span className={`inline-block px-2 py-0.5 text-xs rounded-full border border-white/10 backdrop-blur-sm ${linkedinLow ? 'bg-yellow-500/20 text-yellow-300' : 'bg-green-500/20 text-green-300'}`}>
           {linkedinLow ? `⚠️ Low LinkedIn (${linkedinCount})` : `✅ LinkedIn: ${linkedinCount}`}
         </span>
-        <span className={`inline-block px-2 py-0.5 text-xs rounded-full ${emailLow ? 'bg-yellow-100 text-yellow-700' : 'bg-green-100 text-green-700'}`}>
+        <span className={`inline-block px-2 py-0.5 text-xs rounded-full border border-white/10 backdrop-blur-sm ${emailLow ? 'bg-yellow-500/20 text-yellow-300' : 'bg-green-500/20 text-green-300'}`}>
           {emailLow ? `⚠️ Low Email (${emailCount})` : `✅ Email: ${emailCount}`}
         </span>
       </div>
@@ -71,14 +73,14 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
 
   return (
     <div
-      className={`card p-4 cursor-pointer transition-all hover:shadow-md relative overflow-hidden ${
-        isSelected ? 'ring-2 ring-primary-500 bg-primary-50' : ''
+      className={`group relative overflow-hidden rounded-xl h-56 bg-gray-900 cursor-pointer shadow-lg shadow-black/20 transition-all duration-300 hover:shadow-2xl hover:-translate-y-0.5 ${
+        isSelected ? 'ring-2 ring-primary-500 ring-offset-2' : ''
       }`}
       onClick={() => onEdit(agent)}
     >
       {bgImage && (
         <div
-          className="absolute inset-0 pointer-events-none opacity-25"
+          className="absolute inset-0 pointer-events-none transition-transform duration-500 group-hover:scale-105"
           style={{
             backgroundImage: `url(/${bgImage})`,
             backgroundSize: 'cover',
@@ -86,14 +88,15 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
           }}
         />
       )}
-      <div className="relative">
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10 pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 p-4 text-white">
       <div className="flex items-start justify-between">
         <div className="flex-1 min-w-0">
-          <h3 className="text-sm lg:text-base font-semibold text-gray-900 truncate">
+          <h3 className="text-base lg:text-lg font-bold text-white drop-shadow truncate">
             {agent.name || 'Unnamed Agent'}
           </h3>
           {agent.role && (
-            <span className="inline-block mt-1 px-2 py-0.5 text-xs bg-gray-100 text-gray-700 rounded-full">
+            <span className="inline-block mt-1 px-2 py-0.5 text-xs bg-white/15 text-white/90 border border-white/20 backdrop-blur-sm rounded-full">
               {agent.role}
             </span>
           )}
@@ -108,7 +111,7 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
       {renderBadges()}
 
       <div className="mt-3 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs text-gray-500">
+        <div className="flex items-center gap-2 text-xs text-gray-300/80">
           {agent.createdAt && (
             <span>Created: {new Date(agent.createdAt).toLocaleDateString()}</span>
           )}
@@ -117,7 +120,7 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
           {showBlogBtn && (
             <button
               onClick={handleBlogSettings}
-              className="p-1.5 text-gray-400 hover:text-purple-500 transition-colors rounded-lg hover:bg-purple-50"
+              className="p-1.5 text-white/70 hover:text-purple-300 hover:bg-white/10 transition-colors rounded-lg"
               title="Blog Settings"
             >
               📝
@@ -126,7 +129,7 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
           {showPersonsBtn && (
             <button
               onClick={handleViewPersons}
-              className="p-1.5 text-gray-400 hover:text-blue-500 transition-colors rounded-lg hover:bg-blue-50"
+              className="p-1.5 text-white/70 hover:text-blue-300 hover:bg-white/10 transition-colors rounded-lg"
               title="View assigned persons"
             >
               👥
@@ -137,7 +140,7 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
               e.stopPropagation();
               onDelete(agent);
             }}
-            className="p-1.5 text-gray-400 hover:text-red-500 transition-colors rounded-lg hover:bg-red-50"
+            className="p-1.5 text-white/70 hover:text-red-300 hover:bg-white/10 transition-colors rounded-lg"
             aria-label="Delete agent"
           >
             🗑️
