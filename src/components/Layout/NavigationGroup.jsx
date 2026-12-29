@@ -7,7 +7,7 @@ export function NavigationGroup({ group, collapsed }) {
       {collapsed ? (
         <div className="mx-auto mb-2 h-px w-6 bg-gray-200" />
       ) : (
-        <p className="px-3 mb-1 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+        <p className="px-3 mb-1 text-[11px] font-semibold uppercase tracking-wider text-gray-500">
           {group.label}
         </p>
       )}

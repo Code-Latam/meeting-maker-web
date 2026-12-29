@@ -21,7 +21,7 @@ export function AccountProfile({ collapsed }) {
     .toUpperCase();
 
   return (
-    <div className="border-t border-gray-200 p-3">
+    <div className="relative border-t border-gray-200 p-3 bg-white">
       <div className={collapsed ? 'flex flex-col items-center gap-1' : 'flex items-center gap-1'}>
         {!collapsed && (
           <button

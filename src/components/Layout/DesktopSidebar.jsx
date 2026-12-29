@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useAuthStore, useUIStore } from '../../store';
 import { filterNavGroups } from './navItems';
 import { NavigationGroup } from './NavigationGroup';
@@ -7,6 +7,11 @@ import { AccountProfile } from './AccountProfile';
 export function DesktopSidebar() {
   const { user, client, agencyClient, isChildClient } = useAuthStore();
   const { isSidebarOpen } = useUIStore();
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.playbackRate = 0.8;
+  }, []);
 
   const displayName =
     client?.name ||
@@ -29,11 +34,23 @@ export function DesktopSidebar() {
   return (
     <aside
       aria-label="Sidebar"
-      className={`${isSidebarOpen ? 'w-64' : 'w-[68px]'} bg-white border-r border-gray-200 flex flex-col flex-shrink-0 transition-[width] duration-200 ease-in-out`}
+      className={`${isSidebarOpen ? 'w-64' : 'w-[68px]'} bg-white border-r border-gray-200 flex flex-col flex-shrink-0 relative overflow-hidden transition-[width] duration-200 ease-in-out`}
     >
+      {/* Robot video background (same asset as the marketing hero) */}
+      <video
+        ref={videoRef}
+        src="/robots.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover opacity-[0.22] pointer-events-none"
+      />
       {/* Workspace identity */}
       <div
-        className={`flex items-center border-b border-gray-200 ${
+        className={`relative flex items-center border-b border-gray-200 ${
           isSidebarOpen ? 'px-5 py-4 gap-3' : 'px-3 py-4 justify-center'
         }`}
       >
@@ -56,7 +73,7 @@ export function DesktopSidebar() {
         )}
       </div>
 
-      <nav id="sidebar-nav" aria-label="Main" className="flex-1 px-3 py-4 overflow-y-auto">
+      <nav id="sidebar-nav" aria-label="Main" className="relative flex-1 px-3 py-4 overflow-y-auto">
         {groups.map((g) => (
           <NavigationGroup key={g.id} group={g} collapsed={collapsed} />
         ))}
