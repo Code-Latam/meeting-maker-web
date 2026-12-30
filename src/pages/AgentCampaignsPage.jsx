@@ -437,8 +437,9 @@ export function AgentCampaignsPage() {
     }
 
     const limit = parseInt(aiFormData.dailyLimit, 10);
-    if (isNaN(limit) || limit < 1 || limit > 30) {
-      showToast('Daily limit must be between 1 and 30', 'error');
+    const maxLimit = aiFormData.channel === 'email' ? 100 : 30;
+    if (isNaN(limit) || limit < 1 || limit > maxLimit) {
+      showToast(`Daily limit must be between 1 and ${maxLimit} for ${aiFormData.channel} campaigns`, 'error');
       return;
     }
 
@@ -484,8 +485,9 @@ export function AgentCampaignsPage() {
     }
 
     const limit = parseInt(aiEditFormData.dailyLimit, 10);
-    if (isNaN(limit) || limit < 1 || limit > 30) {
-      showToast('Daily limit must be between 1 and 30', 'error');
+    const maxLimit = (aiEditFormData.channel || 'linkedin') === 'email' ? 100 : 30;
+    if (isNaN(limit) || limit < 1 || limit > maxLimit) {
+      showToast(`Daily limit must be between 1 and ${maxLimit} for ${(aiEditFormData.channel || 'linkedin')} campaigns`, 'error');
       return;
     }
 
@@ -1137,14 +1139,14 @@ export function AgentCampaignsPage() {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Daily Lead Target (1 – 30)
+              Daily Lead Target (1 – {aiFormData.channel === 'email' ? 100 : 30})
             </label>
             <input
               type="number"
               value={aiFormData.dailyLimit}
               onChange={(e) => handleAiFormChange('dailyLimit', e.target.value)}
               min="1"
-              max="30"
+              max={aiFormData.channel === 'email' ? 100 : 30}
               className="input"
               required
             />
@@ -1240,14 +1242,14 @@ export function AgentCampaignsPage() {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Daily Lead Target (1 – 30)
+              Daily Lead Target (1 – {(aiEditFormData.channel || 'linkedin') === 'email' ? 100 : 30})
             </label>
             <input
               type="number"
               value={aiEditFormData.dailyLimit}
               onChange={(e) => handleAiEditFormChange('dailyLimit', e.target.value)}
               min="1"
-              max="30"
+              max={(aiEditFormData.channel || 'linkedin') === 'email' ? 100 : 30}
               className="input"
               required
             />
