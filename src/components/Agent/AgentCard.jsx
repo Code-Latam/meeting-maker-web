@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount = 0, emailCount = 0, articleCount = 0, enterDelay = 0 }) {
   const navigate = useNavigate();
 
-  const isSEO = agent.role === 'SEO Manager';
+  const isContentManager = agent.role === 'Content Manager';
   const isCSR = agent.role === 'Custom Service Representative';
   const isMarketingManager = agent.role === 'Marketing Manager';
 
@@ -36,8 +36,8 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
     navigate('/blog');
   };
 
-  const showPersonsBtn = !isSEO;
-  const showBlogBtn = isSEO;
+  const showPersonsBtn = !isContentManager;
+  const showBlogBtn = isContentManager;
 
   // Render badges (LinkedIn/Email or Article) - hidden for Marketing Manager and CSR
   const renderBadges = () => {
@@ -46,7 +46,7 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
       return null;
     }
 
-    if (isSEO) {
+    if (isContentManager) {
       const isLow = articleCount < 5;
       return (
         <div className="mt-2 flex gap-1">

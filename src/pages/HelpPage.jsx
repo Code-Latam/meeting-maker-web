@@ -35,7 +35,7 @@ export function HelpPage() {
                 Meeting Maker (Astrolab Meeting Maker) is an AI-powered platform that leverages AI to manage all your outbound and inbound LinkedIn activity AND email outreach.
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                Create AI agents for multiple roles: BDR, CSR, Marketing Manager, SEO Manager, SDR, Recruiter, Researcher, and more.
+                Create AI agents for multiple roles: BDR, CSR, Marketing Manager, Content Manager, SDR, Recruiter, Researcher, and more.
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
                 Assign people or let campaigns find leads automatically with AI qualification.
@@ -57,7 +57,7 @@ export function HelpPage() {
                 Create your account at <a href="https://www.meetingmaker.tech" target="_blank" className="text-primary-600 hover:underline">www.meetingmaker.tech</a> → Login → Register.
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                When you first sign up on the subscription page, you are asked for a client name, email, password, your website, the goal for your agents, and the fulfilment link for that goal. Four agents are created automatically: Business Development Representative, Marketing Manager, Customer Service Representative, and SEO Manager.
+                When you first sign up on the subscription page, you are asked for a client name, email, password, your website, the goal for your agents, and the fulfilment link for that goal. Four agents are created automatically: Business Development Representative, Marketing Manager, Customer Service Representative, and Content Manager.
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
                 If you supplied your website URL and the goal and fulfilment link during subscription, your four agents are ready to use and the conversation mode is set to Converse Until Meeting.
@@ -114,7 +114,7 @@ export function HelpPage() {
             </h2>
             <ul className="space-y-2">
               <li className="bg-blue-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                <strong>Note:</strong> Creating an agent manually is usually not necessary — the subscription process already created all the agents you need (BDR, Marketing Manager, CSR, and SEO Manager). Use this section only if you want to add another agent or a different role.
+                <strong>Note:</strong> Creating an agent manually is usually not necessary — the subscription process already created all the agents you need (BDR, Marketing Manager, CSR, and Content Manager). Use this section only if you want to add another agent or a different role.
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
                 Go to the <strong>Agents</strong> tab in the main navigation.
@@ -126,7 +126,7 @@ export function HelpPage() {
                 Enter a clear name for your agent (e.g., "BDR - ABC Corp"). You can keep the pre-assigned name or change it to something that better reflects your business needs.
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                Select a role: BDR, CSR, Marketing Manager, SEO Manager, SDR, Recruiter, Researcher, or other available roles.
+                Select a role: BDR, CSR, Marketing Manager, Content Manager, SDR, Recruiter, Researcher, or other available roles.
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
                 <strong>Important:</strong> You can let the agent handle two types of funnels, each with their own connection and message limits — LinkedIn and Email. Configure limits separately for each channel based on your account standing and outreach strategy.
@@ -151,7 +151,7 @@ export function HelpPage() {
                 </ul>
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                <strong>Fulfilment link (critical):</strong> Without it, your agents will not know what link to share when a prospect has fulfilled the goal. For BDR and CSR agents, set a fulfilment link related to the outreach goal (e.g., scheduling calls/meetings or a subscription link). For Marketing Manager and SEO Manager agents, set a marketing-related link, such as a Follow Me link (typically your LinkedIn profile URL or your company website).
+                <strong>Fulfilment link (critical):</strong> Without it, your agents will not know what link to share when a prospect has fulfilled the goal. For BDR and CSR agents, set a fulfilment link related to the outreach goal (e.g., scheduling calls/meetings or a subscription link). For Marketing Manager and Content Manager agents, set a marketing-related link, such as a Follow Me link (typically your LinkedIn profile URL or your company website).
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
                 <strong>Tone & Follow-ups:</strong> Select professional (recommended) or casual. Set number of follow-ups (2-4 recommended, max 4) and the period between follow-ups.
@@ -176,7 +176,7 @@ export function HelpPage() {
                 <strong>Marketing Manager:</strong> Builds brand awareness and engagement through marketing campaigns (Keyword Search, Influencer Following, Comment Reply, Message to Connections, Message to Deal Contacts).
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                <strong>SEO Manager:</strong> Automatically creates blog articles on your website and publishes daily LinkedIn posts to build authority and improve search/AI visibility.
+                <strong>Content Manager:</strong> Automatically creates blog articles on your website and publishes daily LinkedIn posts to build authority and improve search/AI visibility.
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
                 <strong>SDR (Sales Development Representative):</strong> Starts conversations, qualifies leads, moves prospects toward goal.
@@ -503,7 +503,7 @@ export function HelpPage() {
                 Go to the <strong>Dashboard</strong> tab in the main navigation. The screen will use your BDR agent by default and will show its metrics when you first open the screen.
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                At the top, use the <strong>Agent</strong> dropdown menu to select which agent's performance you want to view. The dashboard shows data only for the selected agent. Note that Marketing Manager and SEO Manager agents do not appear in this dropdown, as their metrics are focused on brand awareness rather than direct sales outreach.
+                At the top, use the <strong>Agent</strong> dropdown menu to select which agent's performance you want to view. The dashboard shows data only for the selected agent. Note that Marketing Manager and Content Manager agents do not appear in this dropdown, as their metrics are focused on brand awareness rather than direct sales outreach.
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
                 Next to the agent dropdown, use the <strong>Timeframe</strong> selector to choose the date range: Last 7 Days, Last 30 Days, Last 90 Days, or Last 12 Months.
@@ -561,9 +561,9 @@ export function HelpPage() {
                 Copy the widget script from dashboard and paste it into your website's blog page (simple developer task).
               </li>
               <li className="bg-gray-50 border-l-4 border-primary-600 p-3 rounded-r-lg text-sm">
-                Now create an SEO Manager agent in the app:
+                Now create a Content Manager agent in the app:
                 <ul className="mt-2 ml-4 space-y-1 list-disc">
-                  <li>Role = SEO Manager, Goal = writing articles.</li>
+                  <li>Role = Content Manager, Goal = writing articles.</li>
                   <li>Persona: describe who you are and what topics to write about (reuse services from other agents).</li>
                   <li>Set connections and messages to zero.</li>
                   <li>Save agent.</li>

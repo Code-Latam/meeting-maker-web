@@ -6,7 +6,7 @@ import { templatesService } from '../../services/templates';
 import { AgentCampaignsPanel } from './AgentCampaignsPanel';
 
 // Roles that keep the original flat form (no LinkedIn/Email tabs).
-const EXCLUDED_ROLES = ['Custom Service Representative', 'SEO Manager'];
+const EXCLUDED_ROLES = ['Custom Service Representative', 'Content Manager'];
 
 const TABS = [
   { id: 'general', label: 'General' },

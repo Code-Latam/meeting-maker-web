@@ -136,7 +136,7 @@ async getEmailLeadCounts() {
   }
 },
 
-// Get article counts (for SEO Manager)
+// Get article counts (for Content Manager)
 async getArticleCounts() {
   try {
     const response = await api.get('/blog/agents/article-counts');

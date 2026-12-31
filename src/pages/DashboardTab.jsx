@@ -143,7 +143,7 @@ export function DashboardTab() {
       const response = await api.get('/agents');
       if (response.data) {
         const data = response.data;
-        const excludedRoles = ['Marketing Manager', 'SEO Manager'];
+        const excludedRoles = ['Marketing Manager', 'Content Manager'];
         const isBdr = (agent) => {
           const r = (agent.role || '').toLowerCase();
           return r === 'bdr' || r === 'business development representative';

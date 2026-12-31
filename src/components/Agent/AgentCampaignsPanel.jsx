@@ -4,7 +4,7 @@ import { LeadGenCampaignsTab } from './LeadGenCampaignsTab';
 import { MarketingCampaignsTab } from './MarketingCampaignsTab';
 
 // Roles that never get campaigns (same rule as AgentCard / ManageCampaignsPage).
-const CAMPAIGN_EXCLUDED_ROLES = ['SEO Manager', 'Custom Service Representative'];
+const CAMPAIGN_EXCLUDED_ROLES = ['Content Manager', 'Custom Service Representative'];
 
 // Campaign management embedded inside the agent edit form. Picks the campaign
 // screen by agent role, mirroring the gating used by the standalone pages.

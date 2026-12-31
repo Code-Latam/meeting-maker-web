@@ -34,7 +34,7 @@ export function ManageCampaignsPage() {
     .filter(
       (agent) =>
         isPremium &&
-        agent.role !== 'SEO Manager' &&
+        agent.role !== 'Content Manager' &&
         agent.role !== 'Custom Service Representative'
     )
     .sort((a, b) => {
