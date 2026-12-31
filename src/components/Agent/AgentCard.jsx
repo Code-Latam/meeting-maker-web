@@ -7,7 +7,7 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
   const navigate = useNavigate();
 
   const isContentManager = agent.role === 'Content Manager';
-  const isCSR = agent.role === 'Custom Service Representative';
+  const isCSR = agent.role === 'Customer Service Representative';
   const isMarketingManager = agent.role === 'Marketing Manager';
 
   // Category background image: agent.role === AgentCategory.name, so the
@@ -41,7 +41,7 @@ export function AgentCard({ agent, onEdit, onDelete, isSelected, linkedinCount =
 
   // Render badges (LinkedIn/Email or Article) - hidden for Marketing Manager and CSR
   const renderBadges = () => {
-    // Exclude Marketing Manager and Custom Service Representative
+    // Exclude Marketing Manager and Customer Service Representative
     if (isMarketingManager || isCSR) {
       return null;
     }

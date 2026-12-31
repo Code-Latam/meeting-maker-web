@@ -740,7 +740,7 @@ export function DashboardTab() {
           {(() => {
             const agent = agents.find((a) => a._id === selectedAgentId);
             const role = (agent?.role || '').toUpperCase().trim();
-            const inboundKeywords = ['CSR', 'CUSTOMER SUCCESS', 'CUSTOM SERVICE', 'INBOUND'];
+            const inboundKeywords = ['CSR', 'CUSTOMER SUCCESS', 'CUSTOMER SERVICE', 'INBOUND'];
             const isCrs = inboundKeywords.some((kw) => role.includes(kw));
 
             console.log('🔍 [Dashboard] Agent role:', `"${role}"`, '→ isCrs:', isCrs);

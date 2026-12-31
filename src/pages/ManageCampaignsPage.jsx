@@ -35,7 +35,7 @@ export function ManageCampaignsPage() {
       (agent) =>
         isPremium &&
         agent.role !== 'Content Manager' &&
-        agent.role !== 'Custom Service Representative'
+        agent.role !== 'Customer Service Representative'
     )
     .sort((a, b) => {
       const aBdr = isBdr(a) ? 0 : 1;

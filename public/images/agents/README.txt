@@ -10,7 +10,7 @@ Expected files (generated from the agentCategories backfill):
   business-development-representative.png
   marketing-manager.png
   content-manager.png
-  custom-service-representative.png
+  customer-service-representative.png
   sales-development-representative.png
   partnerships.png
   talent-acquisition.png
