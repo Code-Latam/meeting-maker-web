@@ -46,7 +46,7 @@ export function DesktopSidebar() {
         playsInline
         preload="metadata"
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover opacity-[0.22] pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover opacity-[0.35] pointer-events-none"
       />
       {/* Workspace identity */}
       <div
